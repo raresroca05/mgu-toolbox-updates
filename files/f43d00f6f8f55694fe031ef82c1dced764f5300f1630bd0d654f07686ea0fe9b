@@ -1,0 +1,385 @@
+{
+ "schema": 1,
+ "byHand": true,
+ "key": "isaakbruno2/carplay-map-cluster/carplay-map-cluster",
+ "unit": "mgu",
+ "title": "CarPlay map on the cluster",
+ "source": {
+  "repo": "isaakbruno2/carplay-map-cluster",
+  "commit": "2ab4318d6fcc981ffc647597ae91c7d6405de4ec"
+ },
+ "licence": {
+  "id": "MPL-2.0 AND GPL-3.0-or-later",
+  "paidInstalls": true
+ },
+ "worksOn": "iDrive 7 (MGU) with the high instrument cluster (kombi/high_4_1), rooted, with MGU Store. Tried on one car only: a 2020 BMW G20 320i on firmware G_20w28.3 with CarPlay 0.20.20. Made for CarPlay builds that Maps on cluster refuses.",
+ "needs": [
+  "Root SSH and MGU Store are set up: install.sh calls the Store's deploy tool, /var/opt/mgu-deploy/mgu-deploy.sh, version 0.6.3 or later.",
+  "cluster-render from MGU Store is installed and running, version 0.2.0 or later. It owns the cluster's map slot, and its client file already on the head unit is the one this install uses.",
+  "app-privacy from MGU Store, for the in-car on/off app only. Without it install.sh still installs the mirror and prints a warning.",
+  "Maps on cluster (waze-on-cluster) is not installed: both draw on cluster-render's map area of the cluster.",
+  "Node, winston-grabber and someip.node, which the project says are already on the MGU.",
+  "For the look at the cluster after the restart: an iPhone on CarPlay with a map app (Waze, Google Maps or Apple Maps)."
+ ],
+ "tick": [
+  "This car has the high cluster (kombi/high_4_1), the only one the project names: the toolbox cannot read it",
+  "Identify the unit shows a CarPlay sha256 starting 8ae226, the one build it was tried on, or I accept another"
+ ],
+ "files": [
+  {
+   "id": "install-sh",
+   "path": "install/install.sh",
+   "bytes": 3668,
+   "sha256": "8895923b5cf4fbc7350ef4b58de2f3f64581c85013f5838064e34400e80a3ee6"
+  },
+  {
+   "id": "producer",
+   "path": "producer/carplay-map-cluster.js",
+   "bytes": 32635,
+   "sha256": "f4f92f5f2bd3b1127018a3189575847f6acf27c739cefc7b8304fd18daa47dcc"
+  },
+  {
+   "id": "component",
+   "path": "packages/carplay-map-tool/component.json",
+   "bytes": 932,
+   "sha256": "4dfd654cee6bb51ea64fc6ab58a4ce870b3c7334837ab08d5c4320d11187cae6"
+  },
+  {
+   "id": "service",
+   "path": "packages/carplay-map-tool/units/carplay-map.service",
+   "bytes": 1292,
+   "sha256": "9057c0940fc45c05d3b37d759dddad1c1e067a3d002029dcb327f983a92688cd"
+  },
+  {
+   "id": "app",
+   "path": "app/carplay_map_toggle/carplay_map_toggle.src.tgz",
+   "bytes": 13595,
+   "sha256": "b6f8487b6f8d790dbd8c326ac54b40b27c8a749757790b30900f05243438cb09"
+  },
+  {
+   "id": "licence",
+   "path": "LICENSE",
+   "bytes": 1074,
+   "sha256": "3cf6a3cc911b079306cad32e518b40605ba39c756c156937b3e7c072330ba80d"
+  }
+ ],
+ "changes": [
+  "/var/opt/carplay-map-cluster-copy/ is added (the toolbox makes its folders, the project names no command for that) with six project files in the project's own folder layout: install/install.sh (mode 755), producer/, packages/carplay-map-tool/, app/carplay_map_toggle/ and LICENSE. Nothing removes it afterwards: delete that folder by hand over SSH when it is no longer needed.",
+  "/tmp/carplay-map.tool.tgz is written by install.sh (the mirror's package, built on the head unit) and left there.",
+  "/var/opt/carplay-map/ is added by the Store's deploy tool: versions/0.2.0/ with carplay-map-cluster.js (mode 755), a copy of cluster-render's cluster_render_client.js (mode 644) and component.json, and the current link to it.",
+  "/etc/systemd/system/carplay-map.service is added and enabled for multi-user.target, with a link in /etc/systemd/system/multi-user.target.wants: it starts the mirror as root at every start of the head unit.",
+  "The deploy tool also adds /etc/systemd/system/carplay-map.service.d/zz-mgu-deploy-limits.conf: no core dump after a crash, the service stays off until the next start of the head unit after 20 starts in 10 minutes, and it does not start in the Store's safe mode.",
+  "carplay-map is added to /etc/recmgr-restartlist.conf, the list of services the head unit's restart manager knows. A copy of that file is saved on this computer first.",
+  "The on/off app Map on cluster (carplay_map_toggle 0.1.0, Mapa no Cluster in Portuguese) is built on the head unit from its source package and installed, when app-privacy is there.",
+  "The deploy tool saves a snapshot before each change in /var/opt/mgu-deploy/backups/. It keeps the first one (stock) and the 10 newest.",
+  "No BMW program is replaced. The project's words: 'No patch, no firmware update, no modified BMW binaries.'"
+ ],
+ "risks": [
+  "The project's words: 'It's a pragmatic mirror, not a second video stream.' It copies the map from the centre screen about 6 times a second.",
+  "Tried on one car only. The project's words: 'Tested on a BMW G20 320i (2020, G_20w28.3, CarPlay 0.20.20).' Other cars, firmware and CarPlay builds are not tested.",
+  "install.sh line 74 starts the new service at once and hides any error. The Store's deploy tool never does that: the head unit's restart manager reads its list of services only at start-up, and the Store author's code says it restarts the head unit when a service it does not list stops. So until the restart that follows the install, a crash of the mirror may restart the head unit.",
+  "install.sh still ends with == PRONTO == when the on/off app does not install: it prints a line starting AVISO: instead (lines 70 and 71). If app-privacy is there and the check after the restart says the app is not-there, read that line in the install output.",
+  "install.sh asks the deploy tool for its status three times without the read-only switch (lines 25, 29 and 79). That also lets the deploy tool tidy up its own records, which can write. With deploy tool 0.8.30 or later on iDrive 7, such a status run also brings an older fallback boot unit up to date: it can rewrite /etc/systemd/system/mgu-app-fallback.service.",
+  "From deploy tool 0.8.36 a status run on iDrive 7 also removes the left-over folders of Store apps that were installed again; it saves their data first.",
+  "The project does not check the client file: install.sh packs whatever file it is given. This sheet accepts only five known versions. The ones from cluster-render 0.6.9, 0.8.8 and 0.8.9 (the same file), 0.8.10 and 0.9.0 to 0.9.4 (the same file) have the calls and events the mirror uses, but the project never tried them.",
+  "From 0.9.0 cluster-render keeps an app off the cluster until the next ignition cycle when its picture makes the cluster drop out again and again. The map also steps aside for BMW's assisted driving view. The mirror then shows nothing, and that is no fault of the install.",
+  "On iDrive 7 an app install can restart the app manager, and every running app restarts with it. The Store's words: its supervisor 'wipes every app and its data on the third app manager crash in a row'. The deploy tool waits between restarts to avoid that; such a loss cannot be taken back.",
+  "The mirror runs as root and captures the centre screen. Its on/off socket is open to every app on the car; it takes only on, off and a status question.",
+  "The mirror and install.sh write files at fixed names in /tmp and /dev/shm, places that are usually open to every program on the head unit.",
+  "The project's limits: with the BMW menu in front of CarPlay there is nothing to capture, and only the Dashboard layout is mirrored. 'A fullscreen view whose right side is very dark/empty can occasionally slip through the gate.'",
+  "The project's words: '8 fps flashed the cluster black'. The service runs it at 6.",
+  "The mirror's package is for iDrive 7 only (it says ID7). The check part stops, before anything is written, on a head unit that does not look like iDrive 7 the way the Store's deploy tool tells the two apart.",
+  "After a BMW software update the mirror's service and boot entries are gone until an install from MGU Store sets them up again.",
+  "The project gives no removal steps. Its own ways back are to switch it off in the in-car app, or 'kill the process' so 'the stock cluster returns'. Remove on this sheet runs the Store deploy tool's own uninstall command instead, which is not the project's. The on/off app goes first and may be skipped when it was never installed, then the mirror.",
+  "Remove leaves /var/opt/carplay-map-cluster-copy/ and /tmp/carplay-map.tool.tgz behind: neither the project nor the deploy tool gives a command for them.",
+  "If the SSH link drops while install.sh runs, it may still be running on the head unit. Wait a few minutes before trying again.",
+  "The project's licence notice: 'Modifying a vehicle's software is at your own risk.'",
+  "A copy of /etc/recmgr-restartlist.conf is saved on this computer, but the toolbox has no button that puts it back: that is a job by hand over SSH.",
+  "The folders of the copy are made with the toolbox's own mkdir line, because the project says only to copy itself to the unit. That step says so before it runs.",
+  "install.sh and cluster-render's client file are compared when they are sent or checked, minutes before install.sh runs them as root. Nothing looks at them again in between."
+ ],
+ "after": "Open CarPlay on a map in the Dashboard layout (map on the left, cards on the right) and look at the cluster. Switch the mirror on or off with the in-car app Map on cluster, which is there only when app-privacy is installed. The mirror starts by itself at every start of the head unit.",
+ "check": [
+  {
+   "do": "run",
+   "title": "See that the Store's deploy tool is there",
+   "command": "test -x /var/opt/mgu-deploy/mgu-deploy.sh && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "The Store's deploy tool /var/opt/mgu-deploy/mgu-deploy.sh is not on this head unit. Set up MGU Store first, then try again.",
+   "writes": false,
+   "from": "install/install.sh:21"
+  },
+  {
+   "do": "run",
+   "title": "See that the deploy tool is 0.6.3 or later",
+   "command": "grep '\"version\"' /var/opt/mgu-deploy/current/component.json",
+   "expect": "\"version\"\\s*:\\s*\"(0\\.6\\.([3-9]|[1-9][0-9]+)|0\\.([7-9]|[1-9][0-9]+)\\.[0-9]+|[1-9][0-9]*\\.[0-9]+\\.[0-9]+)\"",
+   "onFail": "The deploy tool's version file is missing, or the version is older than 0.6.3, the lowest the project names. Update MGU Store first.",
+   "writes": false,
+   "from": "packages/carplay-map-tool/component.json:37"
+  },
+  {
+   "do": "run",
+   "title": "See that cluster-render is installed, and which version",
+   "command": "grep '\"version\"' /var/opt/cluster-render/current/component.json",
+   "expect": "\"version\"\\s*:\\s*\"(0\\.([2-9]|[1-9][0-9]+)\\.[0-9]+|[1-9][0-9]*\\.[0-9]+\\.[0-9]+)\"",
+   "onFail": "cluster-render is not installed, or it is older than 0.2.0, the lowest the project names. Install or update it from MGU Store first.",
+   "writes": false,
+   "from": "packages/carplay-map-tool/component.json:38"
+  },
+  {
+   "do": "run",
+   "title": "See that cluster-render's socket is there for the mirror",
+   "command": "test -S /dev/shm/cluster-render/render.sock && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "cluster-render's socket /dev/shm/cluster-render/render.sock is not there, so the mirror could not reach cluster-render. If cluster-render was installed just now, restart the head unit and check again.",
+   "writes": false,
+   "from": "producer/carplay-map-cluster.js:353"
+  },
+  {
+   "do": "hash",
+   "title": "Compare cluster-render's client file with the five known versions",
+   "path": "/var/opt/cluster-render/current/cluster_render_client.js",
+   "is": [
+    "b01a4506e7c297e299793e4820ccac96acbda215f92486fa15a165a3e587683e",
+    "e199117e5b40b06cb9672bf32457bf2a4abd31f6359bc7b4487d0ba55a2a1a6c",
+    "4ab83382e3b99de87952dda28209c3c17247dfce4e254a4a70fd957499155a79",
+    "97758c505acb16d5f4e9293a534078ea6922b9ddda4f461d514aff08a1cfa771",
+    "9b23c4c8f352158c7a990d971beff4c4504245de434a418792cd19547b59bcce"
+   ],
+   "onFail": "cluster-render's client file is missing here, or it is not a version this sheet knows (the one the project pins, or the one of cluster-render 0.6.9, 0.8.8, 0.8.9, 0.8.10 or 0.9.0 to 0.9.4), so nothing is installed. Update cluster-render from the Store on the car, then check again.",
+   "from": "README.md:53-54"
+  },
+  {
+   "do": "run",
+   "title": "Look for Maps on cluster (waze-on-cluster): the toolbox's own look",
+   "command": "test -f /var/opt/waze-on-cluster/current/component.json && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "Maps on cluster (waze-on-cluster) is installed. It draws on the same map area of the cluster through cluster-render, so nothing is installed. Remove it from MGU Store first.",
+   "writes": false,
+   "from": "README.md:3-7"
+  },
+  {
+   "do": "run",
+   "title": "See whether app-privacy is there (only the on/off app needs it)",
+   "command": "test -f /var/opt/app-privacy/current/component.json && echo found || echo not-there",
+   "writes": false,
+   "from": "install/install.sh:29-30"
+  },
+  {
+   "do": "run",
+   "title": "See that this head unit is iDrive 7, the one the package is for",
+   "command": "test -e /usr/lib/oap-mainapp && test ! -e /usr/lib/oap-mainapp21 && echo id7 || echo other",
+   "expect": "^id7$",
+   "onFail": "This head unit does not look like iDrive 7 the way the Store's deploy tool tells them apart (/usr/lib/oap-mainapp there, /usr/lib/oap-mainapp21 not). The mirror's package is for iDrive 7 only, so nothing is installed.",
+   "writes": false,
+   "from": "robertnisipeanu--mgu-store/deploy/unit/mgu-deploy.js:466-467"
+  }
+ ],
+ "install": [
+  {
+   "do": "battery",
+   "title": "Read the 12 V battery before anything is written"
+  },
+  {
+   "do": "run",
+   "title": "Make the project's folders on the head unit",
+   "command": "mkdir -p /var/opt/carplay-map-cluster-copy/install /var/opt/carplay-map-cluster-copy/producer /var/opt/carplay-map-cluster-copy/packages/carplay-map-tool/units /var/opt/carplay-map-cluster-copy/app/carplay_map_toggle",
+   "writes": true,
+   "borrowed": "the toolbox itself: the project says only \"copy this repo to the unit\" (README.md:58) and gives no command for the folders",
+   "from": "README.md:58"
+  },
+  {
+   "do": "put",
+   "title": "Send the installer install.sh, ready to run",
+   "file": "install-sh",
+   "to": "/var/opt/carplay-map-cluster-copy/install/install.sh",
+   "mode": "0755",
+   "from": "README.md:58-63"
+  },
+  {
+   "do": "put",
+   "title": "Send the mirror program carplay-map-cluster.js",
+   "file": "producer",
+   "to": "/var/opt/carplay-map-cluster-copy/producer/carplay-map-cluster.js",
+   "mode": "0644",
+   "from": "install/install.sh:13"
+  },
+  {
+   "do": "put",
+   "title": "Send the package template component.json",
+   "file": "component",
+   "to": "/var/opt/carplay-map-cluster-copy/packages/carplay-map-tool/component.json",
+   "mode": "0644",
+   "from": "install/install.sh:60"
+  },
+  {
+   "do": "put",
+   "title": "Send the service file carplay-map.service",
+   "file": "service",
+   "to": "/var/opt/carplay-map-cluster-copy/packages/carplay-map-tool/units/carplay-map.service",
+   "mode": "0644",
+   "from": "install/install.sh:49"
+  },
+  {
+   "do": "put",
+   "title": "Send the on/off app's source package",
+   "file": "app",
+   "to": "/var/opt/carplay-map-cluster-copy/app/carplay_map_toggle/carplay_map_toggle.src.tgz",
+   "mode": "0644",
+   "from": "install/install.sh:15"
+  },
+  {
+   "do": "put",
+   "title": "Send the licence notice",
+   "file": "licence",
+   "to": "/var/opt/carplay-map-cluster-copy/LICENSE",
+   "mode": "0644",
+   "from": "README.md:58"
+  },
+  {
+   "do": "save",
+   "title": "Copy the restart manager's list recmgr-restartlist.conf to this computer",
+   "path": "/etc/recmgr-restartlist.conf",
+   "from": "packages/carplay-map-tool/component.json:30-32"
+  },
+  {
+   "do": "run",
+   "title": "Run install.sh from the project folder, with cluster-render's client file",
+   "command": "cd /var/opt/carplay-map-cluster-copy && ./install/install.sh /var/opt/cluster-render/current/cluster_render_client.js",
+   "writes": true,
+   "expect": "^== PRONTO ==$",
+   "timeoutMs": 1800000,
+   "onFail": "install.sh stopped before == PRONTO ==. Read its output above: a line starting ERRO: says why. The deploy tool undoes a package that failed; one installed before it stays.",
+   "from": "README.md:66"
+  },
+  {
+   "do": "hand",
+   "title": "Restart the head unit",
+   "text": "Restart the head unit now, so its restart manager reads the new service at start-up: in MGU Toolbox's main window use Reboot the head unit, which reads the battery first. Wait until iDrive is back, about a minute, then press Done."
+  }
+ ],
+ "verify": [
+  {
+   "do": "run",
+   "title": "See that the deploy tool lists carplay-map as installed",
+   "command": "test -f /var/opt/carplay-map/current/component.json && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "carplay-map is not installed: /var/opt/carplay-map/current/component.json is missing. Read the install output above.",
+   "writes": false,
+   "from": "robertnisipeanu--mgu-store/deploy/unit/mgu-deploy.js:3000"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the installed mirror program with the project's",
+   "path": "/var/opt/carplay-map/current/carplay-map-cluster.js",
+   "is": [
+    "f4f92f5f2bd3b1127018a3189575847f6acf27c739cefc7b8304fd18daa47dcc"
+   ],
+   "onFail": "The installed carplay-map-cluster.js is missing or is not the project's file.",
+   "from": "install/install.sh:47"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the installed client file with the five known versions",
+   "path": "/var/opt/carplay-map/current/cluster_render_client.js",
+   "is": [
+    "b01a4506e7c297e299793e4820ccac96acbda215f92486fa15a165a3e587683e",
+    "e199117e5b40b06cb9672bf32457bf2a4abd31f6359bc7b4487d0ba55a2a1a6c",
+    "4ab83382e3b99de87952dda28209c3c17247dfce4e254a4a70fd957499155a79",
+    "97758c505acb16d5f4e9293a534078ea6922b9ddda4f461d514aff08a1cfa771",
+    "9b23c4c8f352158c7a990d971beff4c4504245de434a418792cd19547b59bcce"
+   ],
+   "onFail": "The client file the mirror uses is missing or is not one of the five known versions.",
+   "from": "install/install.sh:48"
+  },
+  {
+   "do": "run",
+   "title": "See the service file carplay-map.service",
+   "command": "test -f /etc/systemd/system/carplay-map.service && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "/etc/systemd/system/carplay-map.service is missing, so the mirror will not start with the head unit.",
+   "writes": false,
+   "from": "packages/carplay-map-tool/component.json:19-29"
+  },
+  {
+   "do": "run",
+   "title": "See carplay-map in the restart manager's list",
+   "command": "grep carplay-map /etc/recmgr-restartlist.conf >/dev/null && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "carplay-map is not in /etc/recmgr-restartlist.conf. Read the install output above.",
+   "writes": false,
+   "from": "packages/carplay-map-tool/component.json:30-32"
+  },
+  {
+   "do": "run",
+   "title": "See that the mirror runs after the restart (its on/off socket is there)",
+   "command": "test -S /dev/shm/carplay-map/ctl.sock && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "The mirror is not running after the restart: its socket /dev/shm/carplay-map/ctl.sock is not there.",
+   "writes": false,
+   "from": "producer/carplay-map-cluster.js:357"
+  },
+  {
+   "do": "run",
+   "title": "See whether the on/off app Map on cluster was installed (it needs app-privacy)",
+   "command": "test -f /var/opt/public/oap/oap_12201/data/apps/carplay_map_toggle.json && echo found || echo not-there",
+   "writes": false,
+   "from": "robertnisipeanu--mgu-store/deploy/unit/mgu-deploy.js:186-187"
+  },
+  {
+   "do": "ask",
+   "title": "Look at the cluster",
+   "text": "Connect the iPhone to CarPlay, open a map and pick the Dashboard layout (map on the left, cards on the right). Does the map show on the instrument cluster?",
+   "no": "The map did not reach the cluster. The project mirrors only the Dashboard layout with CarPlay in front; check that, and use Remove if it still does not show."
+  }
+ ],
+ "remove": [
+  {
+   "do": "run",
+   "title": "See that the Store's deploy tool is there",
+   "command": "test -x /var/opt/mgu-deploy/mgu-deploy.sh && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "The Store's deploy tool /var/opt/mgu-deploy/mgu-deploy.sh is not on this head unit, so it cannot remove the mirror.",
+   "writes": false,
+   "from": "install/install.sh:21"
+  },
+  {
+   "do": "battery",
+   "title": "Read the 12 V battery before anything is written"
+  },
+  {
+   "do": "save",
+   "title": "Copy the restart manager's list recmgr-restartlist.conf to this computer",
+   "path": "/etc/recmgr-restartlist.conf",
+   "from": "packages/carplay-map-tool/component.json:30-32"
+  },
+  {
+   "do": "run",
+   "title": "Remove the on/off app carplay_map_toggle with the Store's deploy tool",
+   "command": "/var/opt/mgu-deploy/mgu-deploy.sh uninstall carplay_map_toggle --yes",
+   "writes": true,
+   "timeoutMs": 900000,
+   "onFail": "The deploy tool did not remove the on/off app. Read its output above. If it says carplay_map_toggle: not installed, press Skip this step instead.",
+   "borrowed": "robertnisipeanu/mgu-store, deploy/README.md:296 (the Store's deploy tool, which install.sh calls at install/install.sh:16)",
+   "from": "robertnisipeanu--mgu-store/deploy/README.md:296",
+   "optional": true,
+   "skipWhen": "Skip this when the on/off app Map on cluster was never installed: the check \"See whether the on/off app Map on cluster was installed\" under Check the result said not-there."
+  },
+  {
+   "do": "run",
+   "title": "Remove the mirror carplay-map with the Store's deploy tool",
+   "command": "/var/opt/mgu-deploy/mgu-deploy.sh uninstall carplay-map --yes",
+   "writes": true,
+   "timeoutMs": 900000,
+   "onFail": "The deploy tool did not remove carplay-map. Read its output above; it puts back its own snapshot when a removal fails.",
+   "borrowed": "robertnisipeanu/mgu-store, deploy/README.md:296 (the Store's deploy tool, which install.sh calls at install/install.sh:16)",
+   "from": "robertnisipeanu--mgu-store/deploy/README.md:296"
+  },
+  {
+   "do": "hand",
+   "title": "Restart the head unit to finish",
+   "text": "Restart the head unit: a mirror started before the head unit had restarted once is left running by the deploy tool until then. In MGU Toolbox's main window use Reboot the head unit, which reads the battery first."
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "schema": 1,
+ "byHand": true,
+ "key": "deathwalker80/nbt-aa-tile/aa-menu-look",
+ "unit": "nbt",
+ "title": "Android Auto tile labels",
+ "source": {
+  "repo": "deathwalker80/nbt-aa-tile",
+  "commit": "18d7a50ef96dc58dce3ab3f7fce02057989f196b"
+ },
+ "licence": {
+  "id": "PolyForm-Noncommercial-1.0.0",
+  "paidInstalls": false
+ },
+ "worksOn": "NBT Evo (iDrive 6) with the Android Auto tile showing the CarLife entry. This is release aa-menu-look 2.2. Its label list was made on a MINI F60 (NBTevo_Y21432J); one owner saw 2.2 change the labels on a BMW M test bench (NBTevo_Y24073J).",
+ "needs": [
+  "Temporary SSH is on, and the login is on the HMI address (the hu-omap board).",
+  "The Android Auto tile is installed and shows: this only renames the CarLife entry the tile uses, from \"n. t. a. (ASIA)\" or \"CarLife\" to your words.",
+  "A FAT USB stick written with Write the stick: the head unit cannot create folders on it.",
+  "You know which text set the menu of this car uses: BMW, BMW with the M texts, BMW i or MINI."
+ ],
+ "tick": [
+  "The Android Auto tile (nbt-aa-tile, or an nbt-aad build with the tile) is installed and shows on this car",
+  "The stick written by this toolbox is in the car, and no other stick in the car has an aa-menu-look folder",
+  "The stick holds no pictures of my own under aa-menu-look/images, or I checked each one against the project's size list"
+ ],
+ "inputs": [
+  {
+   "id": "brand",
+   "ask": "choose",
+   "label": "Which text set does the menu of this car use?",
+   "hint": "The project's words: bmw for a normal BMW, bmwm if the menu uses the M texts, bmwi for BMW i, mini for a MINI.",
+   "options": [
+    {
+     "value": "bmw",
+     "label": "BMW"
+    },
+    {
+     "value": "bmwm",
+     "label": "BMW with the M texts"
+    },
+    {
+     "value": "bmwi",
+     "label": "BMW i"
+    },
+    {
+     "value": "mini",
+     "label": "MINI"
+    }
+   ]
+  },
+  {
+   "id": "label",
+   "ask": "type",
+   "label": "The words on the tile",
+   "rule": "^[A-Za-z0-9][A-Za-z0-9 ._,:+@/-]{0,39}$",
+   "hint": "1 to 40 letters, digits, spaces and . _ , : + @ / - (it starts with a letter or a digit)",
+   "default": "Android Auto"
+  }
+ ],
+ "files": [
+  {
+   "id": "f01",
+   "url": "https://github.com/deathwalker80/nbt-aa-tile/releases/download/aa-menu-look-2.2/aa-menu-look-2.2.zip",
+   "name": "aa-menu-look-2.2.zip",
+   "member": "aa-menu-look/install.sh",
+   "archive": {
+    "bytes": 27474,
+    "sha256": "c579bdd9529d3c888969efca665335bfa41a61ced7a7732c0f48c70716886505"
+   },
+   "bytes": 7049,
+   "sha256": "44d8e3d0d3cc8e110c26bf515d75b74eefd624480fd28eb144b466f369ed97fd"
+  },
+  {
+   "id": "f02",
+   "url": "https://github.com/deathwalker80/nbt-aa-tile/releases/download/aa-menu-look-2.2/aa-menu-look-2.2.zip",
+   "name": "aa-menu-look-2.2.zip",
+   "member": "aa-menu-look/LICENSE.md",
+   "archive": {
+    "bytes": 27474,
+    "sha256": "c579bdd9529d3c888969efca665335bfa41a61ced7a7732c0f48c70716886505"
+   },
+   "bytes": 4609,
+   "sha256": "4152000822a9c21068a4a66fb3bef5cd8d01e76273bd2dc79ab31a0b231468fc"
+  },
+  {
+   "id": "f03",
+   "url": "https://github.com/deathwalker80/nbt-aa-tile/releases/download/aa-menu-look-2.2/aa-menu-look-2.2.zip",
+   "name": "aa-menu-look-2.2.zip",
+   "member": "aa-menu-look/aa-look",
+   "archive": {
+    "bytes": 27474,
+    "sha256": "c579bdd9529d3c888969efca665335bfa41a61ced7a7732c0f48c70716886505"
+   },
+   "bytes": 19756,
+   "sha256": "987c8801406a929bf7661c86171fa13c380ee06795a95dd77fd9fd0eb8357cf3"
+  },
+  {
+   "id": "f04",
+   "url": "https://github.com/deathwalker80/nbt-aa-tile/releases/download/aa-menu-look-2.2/aa-menu-look-2.2.zip",
+   "name": "aa-menu-look-2.2.zip",
+   "member": "aa-menu-look/aa-look.size",
+   "archive": {
+    "bytes": 27474,
+    "sha256": "c579bdd9529d3c888969efca665335bfa41a61ced7a7732c0f48c70716886505"
+   },
+   "bytes": 6,
+   "sha256": "0fba8d53ca491da2a8e8a604456d2d07e2c24c7ad4f00b2b49dd87eb01ec6f6c"
+  },
+  {
+   "id": "f05",
+   "url": "https://github.com/deathwalker80/nbt-aa-tile/releases/download/aa-menu-look-2.2/aa-menu-look-2.2.zip",
+   "name": "aa-menu-look-2.2.zip",
+   "member": "aa-menu-look/restore.sh",
+   "archive": {
+    "bytes": 27474,
+    "sha256": "c579bdd9529d3c888969efca665335bfa41a61ced7a7732c0f48c70716886505"
+   },
+   "bytes": 1683,
+   "sha256": "f60fd0021a9d18420f15c357887e101f0cc361d93e29efbaede7362cd5e3e933"
+  }
+ ],
+ "changes": [
+  "/fs/sda0, the system partition, is made writable for the install. The project leaves it so until the head unit restarts.",
+  "/opt/hmi/ID5/data/ro/<brand>/db/text.db, BMW's own file with every menu text of that brand, is rewritten: only the CarLife lines change, in every language, to your words.",
+  "/opt/aa/menu-look-backup is added on the head unit with the factory copy of every file it replaces (ro/), the list files.txt, the brand, and a copy of restore.sh.",
+  "The helper program aa-look is copied to the RAM disk (/dev/shmem/aa-look) and stays there until the restart.",
+  "If the stick holds PNG pictures under aa-menu-look/images, the script also replaces the pictures with the same path under /opt/hmi/ID5/data/ro. The toolbox writes none."
+ ],
+ "risks": [
+  "The project's words: 'Unlike nbt-aa-tile itself, this extra modifies head-unit files'. And: 'Use at your own risk; keep the backup folder until you are happy.'",
+  "It rewrites BMW's text file for the whole brand. The helper checks the new file before it is put in place (it rebuilds the old one byte for byte first, and reads the new one back). Nothing runs afterwards and there is no guard: if iDrive dislikes the new file, the only way back is Remove over SSH.",
+  "A wrong brand changes a text file the menu of this car does not use: nothing shows, and Remove puts it back.",
+  "The factory copies live on the head unit, in /opt/aa/menu-look-backup. The install copies the text file of the chosen brand to this computer first, but the toolbox has no button that puts such a copy back: that is a job by hand over SSH.",
+  "The NBTApps store has a fix for apps installed by hand that deletes /opt/aa, and the factory copies with it.",
+  "Remove (restore.sh) compares sizes only when it puts the files back, then deletes the backup folder.",
+  "The system partition stays writable until the restart. Only after a failed step does the toolbox offer mount -ur /fs/sda0, a command borrowed from the Android Auto add-on for this head unit.",
+  "The install and the removal run scripts from the USB stick. The toolbox compares the five files it wrote on the stick in the car, in the check and again right before each script runs, and refuses two such sticks. It does not look at pictures you add to the stick.",
+  "The install script copies its helper program aa-look from the stick to the RAM disk and runs it there as root, after checking only its size.",
+  "The toolbox stays on release 2.2, its five files pinned by their checksums. Release 2.3 is out, but its scripts had not run on a head unit, and they only look for one more picture of your own.",
+  "Its licence allows personal use only: charging for this install is not allowed."
+ ],
+ "after": "After the restart the CarLife entry of the main menu reads with your words.",
+ "stick": [
+  {
+   "do": "hand",
+   "title": "Use a FAT stick",
+   "text": "Pick a FAT32 USB stick. The head unit cannot create folders on it, so the toolbox makes the aa-menu-look folder here."
+  },
+  {
+   "do": "stick",
+   "title": "Write install.sh",
+   "file": "f01",
+   "to": "aa-menu-look/install.sh",
+   "from": "aa-menu-look/README.md:40-41"
+  },
+  {
+   "do": "stick",
+   "title": "Write LICENSE.md",
+   "file": "f02",
+   "to": "aa-menu-look/LICENSE.md",
+   "from": "aa-menu-look/README.md:40-41"
+  },
+  {
+   "do": "stick",
+   "title": "Write aa-look",
+   "file": "f03",
+   "to": "aa-menu-look/aa-look",
+   "from": "aa-menu-look/README.md:40-41"
+  },
+  {
+   "do": "stick",
+   "title": "Write aa-look.size",
+   "file": "f04",
+   "to": "aa-menu-look/aa-look.size",
+   "from": "aa-menu-look/README.md:40-41"
+  },
+  {
+   "do": "stick",
+   "title": "Write restore.sh",
+   "file": "f05",
+   "to": "aa-menu-look/restore.sh",
+   "from": "aa-menu-look/README.md:40-41"
+  },
+  {
+   "do": "hand",
+   "title": "Plug the stick into the car",
+   "text": "Eject the stick safely, then plug it into the car's USB port with iDrive on."
+  }
+ ],
+ "check": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "aa-menu-look/install.sh:33"
+  },
+  {
+   "do": "run",
+   "title": "See that the path the project's mount command uses is there",
+   "command": "test -d /net/hu-omap/fs/sda0 && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "This login cannot reach /net/hu-omap/fs/sda0, the path the project's own mount command uses, so nothing is installed.",
+   "writes": false,
+   "from": "aa-menu-look/README.md:44"
+  },
+  {
+   "do": "run",
+   "title": "Look for the text file of the chosen brand",
+   "by": "brand",
+   "commands": {
+    "bmw": "test -f /opt/hmi/ID5/data/ro/bmw/db/text.db && echo found || echo not-there",
+    "bmwm": "test -f /opt/hmi/ID5/data/ro/bmwm/db/text.db && echo found || echo not-there",
+    "bmwi": "test -f /opt/hmi/ID5/data/ro/bmwi/db/text.db && echo found || echo not-there",
+    "mini": "test -f /opt/hmi/ID5/data/ro/mini/db/text.db && echo found || echo not-there"
+   },
+   "expect": "^found$",
+   "onFail": "This head unit has no text file for that brand. Choose the brand the menu of this car uses, then run this check again.",
+   "writes": false,
+   "from": "aa-menu-look/install.sh:47"
+  },
+  {
+   "do": "run",
+   "title": "Look for the CarLife entry the tile uses",
+   "command": "test -f /opt/hmi/ID5/data/ro/common/widget/CarLife.pbw && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "This head unit software has no CarLife entry (CarLife.pbw), so there is no tile to rename.",
+   "writes": false,
+   "from": "scripts/install-boot.sh:24"
+  },
+  {
+   "do": "run",
+   "title": "Look for the project's older menu kits",
+   "command": "ls -d /opt/aa/menu-prima /opt/aa/menu-prima-bmw 2>/dev/null | wc -l",
+   "expect": "^\\s*0\\s*$",
+   "onFail": "An older menu kit of this project is installed (/opt/aa/menu-prima or /opt/aa/menu-prima-bmw). Remove it with its own remove script and restart, then try again.",
+   "writes": false,
+   "from": "aa-menu-look/install.sh:48-50"
+  },
+  {
+   "do": "run",
+   "title": "See that it is not installed for another brand",
+   "by": "brand",
+   "commands": {
+    "bmw": "grep -v '^bmw$' /opt/aa/menu-look-backup/brand 2>/dev/null && echo other-brand || echo fine",
+    "bmwm": "grep -v '^bmwm$' /opt/aa/menu-look-backup/brand 2>/dev/null && echo other-brand || echo fine",
+    "bmwi": "grep -v '^bmwi$' /opt/aa/menu-look-backup/brand 2>/dev/null && echo other-brand || echo fine",
+    "mini": "grep -v '^mini$' /opt/aa/menu-look-backup/brand 2>/dev/null && echo other-brand || echo fine"
+   },
+   "refuseIf": "^other-brand$",
+   "onRefuse": "It is already installed for another brand. Press Remove first, restart iDrive, then install again.",
+   "writes": false,
+   "from": "aa-menu-look/install.sh:51-54"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the files this toolbox wrote",
+   "at": "/mnt/umass*",
+   "from": "aa-menu-look/install.sh:29-32"
+  }
+ ],
+ "install": [
+  {
+   "do": "save",
+   "title": "Copy the text file of the chosen brand to this computer",
+   "by": "brand",
+   "paths": {
+    "bmw": "/opt/hmi/ID5/data/ro/bmw/db/text.db",
+    "bmwm": "/opt/hmi/ID5/data/ro/bmwm/db/text.db",
+    "bmwi": "/opt/hmi/ID5/data/ro/bmwi/db/text.db",
+    "mini": "/opt/hmi/ID5/data/ro/mini/db/text.db"
+   },
+   "from": "aa-menu-look/install.sh:35"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -o remount rw /net/hu-omap/fs/sda0",
+   "writes": true,
+   "from": "aa-menu-look/README.md:44"
+  },
+  {
+   "do": "run",
+   "title": "Run the project's install script with the brand and your words",
+   "by": "brand",
+   "commands": {
+    "bmw": "sh /mnt/umass*/aa-menu-look/install.sh bmw @label@",
+    "bmwm": "sh /mnt/umass*/aa-menu-look/install.sh bmwm @label@",
+    "bmwi": "sh /mnt/umass*/aa-menu-look/install.sh bmwi @label@",
+    "mini": "sh /mnt/umass*/aa-menu-look/install.sh mini @label@"
+   },
+   "expect": "^DONE\\. Now:",
+   "refuseIf": "^Nothing to do\\.",
+   "onRefuse": "Nothing was written: aa-look found none of the CarLife texts it knows in the text file of this brand. This head unit software may use other text numbers, or the file was changed before and its factory copy is gone.",
+   "onFail": "install.sh stopped. An ERROR line with no \"STOPPED on an error\" after it means no menu file was replaced. \"STOPPED on an error\" means some files may already be replaced: Remove puts them back. Read its output in the log.",
+   "timeoutMs": 900000,
+   "writes": true,
+   "from": "aa-menu-look/README.md:46-47"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "rescue": true,
+   "borrowed": "Sq00ky/Supra-iDrive6-Android-Auto, milestone-7/tools/pf_aa.cpp:169 (the Android Auto add-on for this head unit)",
+   "from": "Sq00ky--Supra-iDrive6-Android-Auto/milestone-7/tools/pf_aa.cpp:169"
+  },
+  {
+   "do": "hand",
+   "title": "Restart iDrive",
+   "text": "Hold the power button for about 30 seconds until iDrive restarts. Temporary SSH is off after a restart: turn it on again with the Bavarian SSH Client, then press Check connection here, before the next step."
+  }
+ ],
+ "verify": [
+  {
+   "do": "run",
+   "title": "See which files the install replaced",
+   "command": "cat /opt/aa/menu-look-backup/files.txt",
+   "expect": "db/text\\.db",
+   "onFail": "The list of replaced files does not name a text file, so no label was changed. Read the output of the install script in the log.",
+   "writes": false,
+   "from": "aa-menu-look/install.sh:116"
+  },
+  {
+   "do": "ask",
+   "title": "Look at the iDrive menu",
+   "text": "Does the tile that opens Android Auto now read with your words, and no longer \"n. t. a. (ASIA)\" or \"CarLife\"?",
+   "no": "The label did not change on the screen. The brand may not be the text set this menu uses (bmw, bmwm for the M texts, bmwi or mini). Press Remove, restart, then install again with the other brand."
+  }
+ ],
+ "remove": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "aa-menu-look/restore.sh:10"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the files this toolbox wrote",
+   "at": "/mnt/umass*",
+   "from": "aa-menu-look/README.md:56"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -o remount rw /net/hu-omap/fs/sda0",
+   "writes": true,
+   "from": "aa-menu-look/README.md:54"
+  },
+  {
+   "do": "run",
+   "title": "Put every replaced file back from the factory copies",
+   "command": "sh /mnt/umass*/aa-menu-look/restore.sh",
+   "expect": "^(DONE: |Nothing to restore)",
+   "onFail": "restore.sh did not finish. \"NOT COMPLETE\" means the factory copies on the head unit are kept: fix what its output names, then run it again. If it says DONE, the files are back and only deleting /opt/aa/menu-look-backup failed.",
+   "writes": true,
+   "from": "aa-menu-look/README.md:56"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "rescue": true,
+   "borrowed": "Sq00ky/Supra-iDrive6-Android-Auto, milestone-7/tools/pf_aa.cpp:169 (the Android Auto add-on for this head unit)",
+   "from": "Sq00ky--Supra-iDrive6-Android-Auto/milestone-7/tools/pf_aa.cpp:169"
+  },
+  {
+   "do": "hand",
+   "title": "Restart iDrive",
+   "text": "Hold the power button for about 30 seconds until iDrive restarts. The original texts are back after the restart."
+  }
+ ]
+}

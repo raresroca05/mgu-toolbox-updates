@@ -1,0 +1,423 @@
+{
+ "schema": 1,
+ "key": "deathwalker80/nbt-aa-tile/aa-tile",
+ "unit": "nbt",
+ "title": "Android Auto tile",
+ "source": {
+  "repo": "deathwalker80/nbt-aa-tile",
+  "commit": "18d7a50ef96dc58dce3ab3f7fce02057989f196b"
+ },
+ "licence": {
+  "id": "PolyForm-Noncommercial-1.0.0",
+  "paidInstalls": false
+ },
+ "worksOn": "NBT Evo (iDrive 5 and 6) with firmware NBTevo_Y21432J: tried on a MINI F60 and a 2017 BMW G30. It does not work on NBTevo_L17193I (BMW F30), which has no CarLife entry. Other cars and builds are not tested.",
+ "needs": [
+  "Temporary SSH is on, and the login is on the HMI address (the hu-omap board).",
+  "nbt-aad (Sq00ky's wireless Android Auto) 1.8.66 or later is installed and running: aa-tile uses its control port and its state file.",
+  "The head unit software has the CarLife entry, /opt/hmi/ID5/data/ro/common/widget/CarLife.pbw. NBTevo_L17193I (BMW F30) does not.",
+  "A FAT USB stick written with Write the stick: the head unit cannot create folders on it. The program on it is the project's release 5; the scripts are the project's current ones, which differ from the release's by one added check each (no CarLife entry: stop).",
+  "Android Auto is running with the phone connected, and you are at the iDrive screen for the two-minute test run (it installs nothing)."
+ ],
+ "tick": [
+  "The stick written by this toolbox is in the car, and no other stick in the car has an nbt-aa-tile folder",
+  "Android Auto is running and the phone is connected",
+  "You are at the iDrive screen for the two-minute tile test, ready to press Stop"
+ ],
+ "files": [
+  {
+   "id": "aa-tile",
+   "url": "https://github.com/deathwalker80/nbt-aa-tile/releases/download/v5/nbt-aa-tile-5.zip",
+   "name": "nbt-aa-tile-5.zip",
+   "member": "nbt-aa-tile/aa-tile",
+   "archive": {
+    "bytes": 18921,
+    "sha256": "9604adac6f7772e0a4e8dc231e43038e6fb945721ad3e4f8366fde68f5de57b2"
+   },
+   "bytes": 14144,
+   "sha256": "d0f6f1255cc2cfaae990f43f2dca50505b2ee68d6b02a1866355c0caab6ba5df"
+  },
+  {
+   "id": "aa-tile-size",
+   "url": "https://github.com/deathwalker80/nbt-aa-tile/releases/download/v5/nbt-aa-tile-5.zip",
+   "name": "nbt-aa-tile-5.zip",
+   "member": "nbt-aa-tile/aa-tile.size",
+   "archive": {
+    "bytes": 18921,
+    "sha256": "9604adac6f7772e0a4e8dc231e43038e6fb945721ad3e4f8366fde68f5de57b2"
+   },
+   "bytes": 6,
+   "sha256": "104c1f02bd94b1af8a90721c11ffb4219c377e3ad3e42100ec6edd2ae8851eff"
+  },
+  {
+   "id": "test-ram",
+   "path": "scripts/test-ram.sh",
+   "bytes": 3127,
+   "sha256": "c0bcf33e817c89e605fe6f3a55c9259ba8e4dd2bb1ba5a5c38190505d9250d94"
+  },
+  {
+   "id": "install-boot",
+   "path": "scripts/install-boot.sh",
+   "bytes": 3814,
+   "sha256": "a110aa7bbec74970dcbd56ea49c1d51bbb313cb7b826b3793766907b53bcd291"
+  },
+  {
+   "id": "remove-boot",
+   "path": "scripts/remove-boot.sh",
+   "bytes": 1129,
+   "sha256": "f1762244357c38ca2829dfcfd1a0132adbdb8da425621324c8ebd71a7cd6b941"
+  },
+  {
+   "id": "status",
+   "path": "scripts/status.sh",
+   "bytes": 1362,
+   "sha256": "7bf8fbbb658e000c8aff6868d2cba667fdf5c94391d5ffe4a027e73b7c6214f2"
+  },
+  {
+   "id": "launcher",
+   "path": "scripts/aa-tile-launcher.sh",
+   "bytes": 3218,
+   "sha256": "8de87a652fa49fab3e2b5fb27be1b51795016f2d4f1faa7d05b7fc02a63677a2"
+  },
+  {
+   "id": "hook",
+   "path": "scripts/hook.txt",
+   "bytes": 160,
+   "sha256": "163d257522e01c7a477c16e4a7c9e744a006b2737d03d1cb4b6d43ac92d67f7c"
+  },
+  {
+   "id": "licence",
+   "path": "LICENSE.md",
+   "bytes": 4609,
+   "sha256": "4152000822a9c21068a4a66fb3bef5cd8d01e76273bd2dc79ab31a0b231468fc"
+  }
+ ],
+ "changes": [
+  "/fs/sda0, the system partition, is made writable for the install. The project leaves it so until the head unit restarts.",
+  "/opt/aa-tile/ is added on the system partition, with the program aa-tile (mode 755) and its start script aa-tile-launcher.sh.",
+  "/opt/conn/bin/start_webserver.sh, a head unit start script, gets 3 lines at its top: '#! /bin/sh' and the 2 lines of hook.txt. Its old first line becomes a comment. The original is kept as /opt/aa-tile/start_webserver.sh.original.",
+  "/var/opt/aa-tile/ is added with the file mode (follow). At run time the launcher also writes boots, last, CRASHED and DISABLED there.",
+  "During the two-minute test aa-tile runs from the RAM disk (/dev/shmem) and is deleted after; while it runs it shows the tile for real. Its log is saved on the stick as nbt-aa-tile/test1.log (test2.log and so on next time).",
+  "From the next start aa-tile switches on the head unit's own CarLife entry as the Android Auto tile; a press sends 'show' to nbt-aad."
+ ],
+ "risks": [
+  "The project's words: 'Other cars and HU builds: not tested yet, use at your own risk and start with test-ram.sh.'",
+  "It rewrites a head unit start script, /opt/conn/bin/start_webserver.sh. The project's script checks the new file with sh -n before putting it in place and puts the original back if a step fails.",
+  "The toolbox cannot see the screen. It goes on after the two-minute test when aa-tile ends with exit code 0. If the tile did not show or a press did nothing, press Stop during the test.",
+  "Exit code 9 from the test means aa-tile crashed. The project says: keep the log, do NOT go on. The toolbox stops there.",
+  "The project's words: 'If aa-tile ever crashes it writes /var/opt/aa-tile/CRASHED and is never started again.' A counter also switches it off after 3 starts in a row that the unit does not survive for 60 s.",
+  "Only one program can own the CarLife entry. An nbt-aad built with NBT_TILE=1 shows the same tile, so the check refuses that case.",
+  "The project never makes the system partition read-only again: it stays writable until the restart. Only after a failed or stopped install does the toolbox try mount -ur /fs/sda0, the command other add-ons for this head unit use.",
+  "If the SSH link drops while install-boot.sh runs, the script can stop half-way and /fs/sda0 stays writable: press Remove, restart the head unit, then install again.",
+  "The test, the install and the removal run scripts from the USB stick. The toolbox compares every file on the stick in the car with what it wrote before any of them runs, and refuses two such sticks.",
+  "Remove puts back the copy of start_webserver.sh the first install kept, which also undoes any change made to that file since then. Remove needs the same stick in the car.",
+  "If iDrive misbehaves after the restart: an empty file NO-AA-TILE in the root of a USB stick, plugged in before switching on, keeps aa-tile from starting.",
+  "Copies of the files the install replaces are saved on this computer, but the toolbox has no button that puts one back: that is a job by hand over SSH."
+ ],
+ "after": "Restart the head unit: hold the power button for about 30 seconds. aa-tile starts about 25 seconds after nbt-aad runs; with Android Auto connected the tile is on the home screen and a press brings Android Auto to the front.",
+ "stick": [
+  {
+   "do": "hand",
+   "title": "Use a FAT stick",
+   "text": "Pick a FAT32 USB stick as the stick. The head unit cannot create folders on it, so the toolbox makes the nbt-aa-tile folder here."
+  },
+  {
+   "do": "stick",
+   "title": "Write the aa-tile program",
+   "file": "aa-tile",
+   "to": "nbt-aa-tile/aa-tile",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the size file the RAM test checks",
+   "file": "aa-tile-size",
+   "to": "nbt-aa-tile/aa-tile.size",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the RAM test script",
+   "file": "test-ram",
+   "to": "nbt-aa-tile/test-ram.sh",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the boot install script",
+   "file": "install-boot",
+   "to": "nbt-aa-tile/install-boot.sh",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the remove script",
+   "file": "remove-boot",
+   "to": "nbt-aa-tile/remove-boot.sh",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the status script",
+   "file": "status",
+   "to": "nbt-aa-tile/status.sh",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the boot launcher",
+   "file": "launcher",
+   "to": "nbt-aa-tile/aa-tile-launcher.sh",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the two hook lines",
+   "file": "hook",
+   "to": "nbt-aa-tile/hook.txt",
+   "from": "README.md:72-74"
+  },
+  {
+   "do": "stick",
+   "title": "Write the licence",
+   "file": "licence",
+   "to": "nbt-aa-tile/LICENSE.md",
+   "from": "README.md:141-142"
+  },
+  {
+   "do": "hand",
+   "title": "Plug the stick into the car",
+   "text": "Eject the stick safely, then plug it into the car's USB port with iDrive on."
+  }
+ ],
+ "check": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "scripts/install-boot.sh:23"
+  },
+  {
+   "do": "run",
+   "title": "See that the path the project's mount command uses is there",
+   "command": "test -d /net/hu-omap/fs/sda0 && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "This login cannot reach /net/hu-omap/fs/sda0, the path the project's own mount command uses, so nothing is installed.",
+   "writes": false,
+   "from": "README.md:84"
+  },
+  {
+   "do": "run",
+   "title": "Look for the CarLife entry the tile needs",
+   "command": "test -f /opt/hmi/ID5/data/ro/common/widget/CarLife.pbw && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "This head unit software has no CarLife entry (CarLife.pbw), so the tile cannot work here. NBTevo_L17193I is one such build.",
+   "writes": false,
+   "from": "scripts/install-boot.sh:24"
+  },
+  {
+   "do": "run",
+   "title": "See that nbt-aad is running",
+   "command": "test -f /dev/shmem/nbt-aad-state && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "nbt-aad is not running (no /dev/shmem/nbt-aad-state). Start Android Auto with the phone connected; nbt-aad older than 1.8.66 has no state file.",
+   "writes": false,
+   "from": "scripts/status.sh:19"
+  },
+  {
+   "do": "run",
+   "title": "Look for the start script the install changes",
+   "command": "test -f /opt/conn/bin/start_webserver.sh && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "/opt/conn/bin/start_webserver.sh is not on this head unit: different software, so nothing is installed.",
+   "writes": false,
+   "from": "scripts/install-boot.sh:28"
+  },
+  {
+   "do": "run",
+   "title": "Look for the older casella-aa build",
+   "command": "grep 'casella-aa hook' /opt/conn/bin/start_webserver.sh >/dev/null && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "The older casella-aa build is installed. Remove it with its togli-persistenza.sh, restart the head unit, then try again.",
+   "writes": false,
+   "from": "scripts/install-boot.sh:29-32"
+  },
+  {
+   "do": "run",
+   "title": "Look for an nbt-aad that shows its own tile",
+   "command": "grep '^NBT_TILE=1' /opt/aa/nbt-aad.env >/dev/null 2>&1 && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "nbt-aad here is set to show its own tile (NBT_TILE=1 in /opt/aa/nbt-aad.env). Only one program can own the CarLife entry, so nothing is installed.",
+   "writes": false,
+   "from": "Keukenrol123522--g31-nbt-aad-tile/tools/install-tile.cmd:17"
+  },
+  {
+   "do": "run",
+   "title": "See that the tile is not installed already",
+   "command": "grep 'nbt-aa-tile hook' /opt/conn/bin/start_webserver.sh >/dev/null && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "The tile is already installed. Press Remove, restart the head unit, then install again.",
+   "writes": false,
+   "from": "scripts/status.sh:9"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the files this toolbox wrote",
+   "at": "/mnt/umass*",
+   "from": "scripts/install-boot.sh:15-17"
+  }
+ ],
+ "install": [
+  {
+   "do": "hand",
+   "title": "Watch the iDrive screen for two minutes",
+   "text": "Watch the iDrive screen now. The Android Auto tile must appear in the main menu, and pressing it must bring Android Auto back. If not, press Stop before the two minutes are up: the test ends by itself and nothing is installed."
+  },
+  {
+   "do": "run",
+   "title": "Run the tile for two minutes as a test (installs nothing)",
+   "command": "sh /mnt/umass*/nbt-aa-tile/test-ram.sh follow",
+   "expect": "^exit code: 0$",
+   "timeoutMs": 300000,
+   "onFail": "The test did not end with exit code 0, so nothing was installed. The test ran from memory only: a restart of the head unit clears every trace. Its log is on the stick as nbt-aa-tile/test<N>.log; the project asks for it in a test report.",
+   "writes": true,
+   "from": "README.md:80",
+   "keeps": false
+  },
+  {
+   "do": "save",
+   "title": "Copy the start script start_webserver.sh to this computer",
+   "path": "/opt/conn/bin/start_webserver.sh",
+   "from": "scripts/install-boot.sh:48-50"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -o remount rw /net/hu-omap/fs/sda0",
+   "writes": true,
+   "from": "README.md:84"
+  },
+  {
+   "do": "run",
+   "title": "Install the boot start in follow mode",
+   "command": "sh /mnt/umass*/nbt-aa-tile/install-boot.sh follow",
+   "expect": "^DONE\\.",
+   "onFail": "install-boot.sh stopped on an ERROR line. The project says the original start_webserver.sh then stays or is put back. Read its output above.",
+   "writes": true,
+   "from": "README.md:86"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "from": "Sq00ky--Supra-iDrive6-Android-Auto/milestone-7/tools/pf_aa.cpp:169",
+   "rescue": true
+  }
+ ],
+ "verify": [
+  {
+   "do": "run",
+   "title": "See the hook in start_webserver.sh",
+   "command": "grep 'nbt-aa-tile hook' /opt/conn/bin/start_webserver.sh",
+   "expect": "nbt-aa-tile hook",
+   "onFail": "The hook is not in start_webserver.sh, so aa-tile will not start at boot. Read the install output above.",
+   "writes": false,
+   "from": "scripts/status.sh:9"
+  },
+  {
+   "do": "run",
+   "title": "Check the new start_webserver.sh with sh -n",
+   "command": "sh -n /opt/conn/bin/start_webserver.sh && echo syntax-ok",
+   "expect": "^syntax-ok$",
+   "onFail": "The new start_webserver.sh does not pass sh -n. Do not restart yet: press Remove to put the original back.",
+   "writes": false,
+   "from": "scripts/install-boot.sh:54"
+  },
+  {
+   "do": "run",
+   "title": "See the kept original start_webserver.sh",
+   "command": "test -f /opt/aa-tile/start_webserver.sh.original && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "The original start_webserver.sh is not kept in /opt/aa-tile, so Remove could not put it back. The copy saved on this computer is the only one; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "writes": false,
+   "from": "scripts/install-boot.sh:48-51"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the installed aa-tile with the one on the stick",
+   "path": "/opt/aa-tile/aa-tile",
+   "is": [
+    "d0f6f1255cc2cfaae990f43f2dca50505b2ee68d6b02a1866355c0caab6ba5df"
+   ],
+   "from": "scripts/install-boot.sh:43-44"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the installed launcher with the one on the stick",
+   "path": "/opt/aa-tile/aa-tile-launcher.sh",
+   "is": [
+    "8de87a652fa49fab3e2b5fb27be1b51795016f2d4f1faa7d05b7fc02a63677a2"
+   ],
+   "from": "scripts/install-boot.sh:45"
+  },
+  {
+   "do": "run",
+   "title": "See the mode the tile starts in",
+   "command": "cat /var/opt/aa-tile/mode",
+   "expect": "^follow$",
+   "writes": false,
+   "from": "scripts/install-boot.sh:67"
+  }
+ ],
+ "remove": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "scripts/remove-boot.sh:4"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the files this toolbox wrote",
+   "at": "/mnt/umass*",
+   "from": "scripts/remove-boot.sh:5"
+  },
+  {
+   "do": "save",
+   "title": "Copy the current start_webserver.sh to this computer",
+   "path": "/opt/conn/bin/start_webserver.sh",
+   "from": "scripts/remove-boot.sh:15"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -o remount rw /net/hu-omap/fs/sda0",
+   "writes": true,
+   "from": "scripts/remove-boot.sh:3"
+  },
+  {
+   "do": "run",
+   "title": "Stop aa-tile, put start_webserver.sh back, delete the program",
+   "command": "sh /mnt/umass*/nbt-aa-tile/remove-boot.sh",
+   "expect": "^DONE\\.",
+   "onFail": "remove-boot.sh did not finish: the hook may still be in start_webserver.sh. Do not restart yet. A copy of the start script is saved on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "writes": true,
+   "from": "scripts/remove-boot.sh:5"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "from": "Sq00ky--Supra-iDrive6-Android-Auto/milestone-7/tools/pf_aa.cpp:169",
+   "rescue": true
+  }
+ ]
+}

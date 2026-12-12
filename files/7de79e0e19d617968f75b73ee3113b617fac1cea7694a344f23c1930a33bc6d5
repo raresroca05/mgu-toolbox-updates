@@ -1,0 +1,1756 @@
+{
+ "schema": 1,
+ "byHand": true,
+ "key": "deathwalker80/idrive-plus/idrive-plus",
+ "unit": "nbt",
+ "title": "iDrive Plus (MINI, BMW, Supra Plus)",
+ "source": {
+  "repo": "deathwalker80/idrive-plus",
+  "commit": "c76bd7c5791790a2e4a715454d080d833f2ec468"
+ },
+ "licence": {
+  "id": "PolyForm-Noncommercial-1.0.0",
+  "paidInstalls": false
+ },
+ "worksOn": "NBT Evo (iDrive 6) with wireless Android Auto (nbt-aad) installed. The project tried it on a MINI F60 with the 8.8 inch screen. On BMW and Supra it says the menu entries, the Bluetooth name and the 10.25 inch screen still have to be checked on a real car.",
+ "needs": [
+  "Temporary SSH is on, and the login is on the HMI address (the hu-omap board).",
+  "Wireless Android Auto (Sq00ky's nbt-aad) is installed: the install script stops when its plugin folder is missing, and the phone reaches iDrive over its Wi-Fi.",
+  "A FAT32 USB stick. Write the stick puts the 79 files of the project's stick pack v28 at the top of it, as the project asks.",
+  "One phone app, and only one: NBT Plus 3.27 or later, or MINI Plus, BMW Plus or Supra Plus 2.32 or later. Older apps leave three of the pages waiting for the phone.",
+  "The news, fuel and traffic pages use Italian sources. Only the weather works anywhere."
+ ],
+ "tick": [
+  "The stick written by this toolbox is the only USB stick plugged into the car",
+  "I chose the phone app that is, or will be, on the phone: only one of the four"
+ ],
+ "inputs": [
+  {
+   "id": "brand",
+   "ask": "choose",
+   "label": "Which phone app goes with this car?",
+   "hint": "It sets the app name on the pages iDrive shows while it waits for the phone.",
+   "options": [
+    {
+     "value": "nbt",
+     "label": "NBT Plus (from the Play Store, for MINI, BMW and Supra)"
+    },
+    {
+     "value": "mini",
+     "label": "MINI Plus"
+    },
+    {
+     "value": "bmw",
+     "label": "BMW Plus"
+    },
+    {
+     "value": "supra",
+     "label": "Supra Plus"
+    }
+   ]
+  }
+ ],
+ "files": [
+  {
+   "id": "f01",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "00-installa.sh",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 3396,
+   "sha256": "4ca070fafdd75f9177a0562941d1830c4e1b7af25709967189b56f5f37dbc831"
+  },
+  {
+   "id": "f02",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "10-togli.sh",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 887,
+   "sha256": "33b3917a19f31d27a3810b34c55475ea7947366438ea47e6193e6744b3c56947"
+  },
+  {
+   "id": "f03",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Auto/Auto.manifest",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 537,
+   "sha256": "f3dff9d65e5cdfbf9ec17533b06590450b4a54a17886e9ace2f71505a82daf6e"
+  },
+  {
+   "id": "f04",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Auto/Auto.xml",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 2475,
+   "sha256": "6d20693f7faa1f185ece16a8e5d38ba82af10cbeecb2a2c6949bdd2f0a2ca2cd"
+  },
+  {
+   "id": "f05",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Auto/Auto_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 3599,
+   "sha256": "acf540f472b2b399254d1379cacb8c3599c680a50598ea4d7584295d069253c2"
+  },
+  {
+   "id": "f06",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Auto/Auto_ALL_Texts.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 1327,
+   "sha256": "145398d8f3574651673ea2bb6a0801295cd32b89309799aba11fc6c3d8b83d04"
+  },
+  {
+   "id": "f07",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Auto/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 50508,
+   "sha256": "b3f023feee6d4b538f115cce2e0a34a02e69621053ab3cb4028dd66f99890a5b"
+  },
+  {
+   "id": "f08",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Auto/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "10996235a8b02ac35e5f533dbf4d1497dd907267386336c997acc59d5b394dd2"
+  },
+  {
+   "id": "f09",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Auto/libAuto.so",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 22632,
+   "sha256": "98d818ed092af6166e2ff86daf8d9731d795fefeb5202d4c3770160681a30ed8"
+  },
+  {
+   "id": "f10",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Carburanti/Carburanti.manifest",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 567,
+   "sha256": "ac81ceb4650c4f1199d3a71f95005ba23ff28f33dc82fe5bcd2eaaa053dc033d"
+  },
+  {
+   "id": "f11",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Carburanti/Carburanti.xml",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 7917,
+   "sha256": "5720c6c6358f74c192bbf3479d8765b8003d797ba30e911f8aee5ccd04fa92cc"
+  },
+  {
+   "id": "f12",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Carburanti/Carburanti_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 6178,
+   "sha256": "e9d211ccfac52d527a55b544d1725d66336b9744e122ae23dff79b184fa6e5c0"
+  },
+  {
+   "id": "f13",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Carburanti/Carburanti_ALL_Texts.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 1278,
+   "sha256": "3f8eadce06e8bc6d2e4fc921ef37e63cd78167e0f2306b758f0347c15f1d5eab"
+  },
+  {
+   "id": "f14",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Carburanti/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 49345,
+   "sha256": "4a2dbf1660457931e07de9084c09727f32c54a5f031e5036a818a40d6bf47931"
+  },
+  {
+   "id": "f15",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Carburanti/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "10996235a8b02ac35e5f533dbf4d1497dd907267386336c997acc59d5b394dd2"
+  },
+  {
+   "id": "f16",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Carburanti/libCarburanti.so",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 24332,
+   "sha256": "4369bf0b538090ff92d7f97ff1868c8411cd73a93900018a4798ce3247ce033d"
+  },
+  {
+   "id": "f17",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Locali/Locali.manifest",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 547,
+   "sha256": "c6d6c01df4face4bda9d659104d7b0562618ed8a2bb14fd819721ae5b3eb1fd6"
+  },
+  {
+   "id": "f18",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Locali/Locali.xml",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 9950,
+   "sha256": "776443b2180b90535dd5640ccdf474afce902249a90cb58b12e8e7ffd4a8a0ea"
+  },
+  {
+   "id": "f19",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Locali/Locali_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 6433,
+   "sha256": "66efa606c85752e014bd3dde8da42344a5b385675dd1f87ba941d32cc0b26dbb"
+  },
+  {
+   "id": "f20",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Locali/Locali_ALL_Texts.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 1301,
+   "sha256": "9e56283bd8c3449c277ff276fafe435a749771e5d992c032956fca8ade2ec760"
+  },
+  {
+   "id": "f21",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Locali/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 50577,
+   "sha256": "404f88a9b81ce3acace778414c3837fc9f8ad9f4c50f1484b7f15cf05ff27c04"
+  },
+  {
+   "id": "f22",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Locali/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "10996235a8b02ac35e5f533dbf4d1497dd907267386336c997acc59d5b394dd2"
+  },
+  {
+   "id": "f23",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Locali/libLocali.so",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 23692,
+   "sha256": "dd3a05a2da5630e4ee18280f836befa7851d18a5fb903e1052b9b8a43b8e9549"
+  },
+  {
+   "id": "f24",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Meteo/Meteo.manifest",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 542,
+   "sha256": "5b9fcb72e7c9b533313cf5aaa8d8cbbd2885c5e34552a491b2e36ecbb9c70ad8"
+  },
+  {
+   "id": "f25",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Meteo/Meteo.xml",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 7887,
+   "sha256": "82ad50fc64614390a496ff923e2246f1d6a72c12e0765607d53acef7674f7ee6"
+  },
+  {
+   "id": "f26",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Meteo/Meteo_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 6014,
+   "sha256": "1fb27478ad79892783f770420e6b2b34196ef2288474ccdff77b7e7fe0e10d7f"
+  },
+  {
+   "id": "f27",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Meteo/Meteo_ALL_Texts.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 1215,
+   "sha256": "0a148a8fae3826823a59f576466c6ff308548895c1b8dbd441eee2c6286ec6b4"
+  },
+  {
+   "id": "f28",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Meteo/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 47461,
+   "sha256": "87c577f24555a4f82994bf61aedb6ab5a604b70ed91f28599770a2d7529baec4"
+  },
+  {
+   "id": "f29",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Meteo/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "10996235a8b02ac35e5f533dbf4d1497dd907267386336c997acc59d5b394dd2"
+  },
+  {
+   "id": "f30",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Meteo/libMeteo.so",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 28288,
+   "sha256": "3abf544a0c34dcc2332be3b280792da7f4d27a6b5b22250743c474db7a0849ba"
+  },
+  {
+   "id": "f31",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Notizie/Notizie.manifest",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 552,
+   "sha256": "020efe04000323a4fb6e744a47738b299b9fe3f367f5460aacb27d2f67801d95"
+  },
+  {
+   "id": "f32",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Notizie/Notizie.xml",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 9873,
+   "sha256": "76ac0acf0877d50e265db5a6953f78633c21a5cd9321d95e23949f17a97f9fc6"
+  },
+  {
+   "id": "f33",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Notizie/Notizie_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 6712,
+   "sha256": "95619719e672abdbfda8ff4d31a058777e5782fe6a2ea01f9ea0c21d8cd39f74"
+  },
+  {
+   "id": "f34",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Notizie/Notizie_ALL_Texts.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 1237,
+   "sha256": "2d31a8e075c3e49ddd30977b9b0c1c9e49db9ae053f08ea3a66375c0b8217ad2"
+  },
+  {
+   "id": "f35",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Notizie/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 47854,
+   "sha256": "6307a3c167e9571fac5b7712d15a75db9754e3fc408a349a65d8781b1603b967"
+  },
+  {
+   "id": "f36",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Notizie/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "10996235a8b02ac35e5f533dbf4d1497dd907267386336c997acc59d5b394dd2"
+  },
+  {
+   "id": "f37",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Notizie/libNotizie.so",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 23692,
+   "sha256": "fcda438c1cde8816d6f60da07fb9a736f44015038f159023edca892ef96a5c71"
+  },
+  {
+   "id": "f38",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "README-v28.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 7471,
+   "sha256": "9c658b956527eb7a3358de1dead1505bfb974807bcfcb50d2e14b3f349597111"
+  },
+  {
+   "id": "f39",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Traffico/Traffico.manifest",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 557,
+   "sha256": "d48c49174c95705ff37a593dea75a9143ddd12f3cdc39e3c607726b0a0083a76"
+  },
+  {
+   "id": "f40",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Traffico/Traffico.xml",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 1321,
+   "sha256": "d7adeeeb93937603315d3ad5787362d651989a86f7305893cd97b58000a9be18"
+  },
+  {
+   "id": "f41",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Traffico/Traffico_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 4174,
+   "sha256": "414fb7af93a9a3ce8bb3faa11ca3ea712523dbeaf1d25d51550e84eaf7c034f6"
+  },
+  {
+   "id": "f42",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Traffico/Traffico_ALL_Texts.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 1231,
+   "sha256": "2812eb1602b880ba357df1f91f24c4cf0d090dcf42fa9c5911a902dd399dd664"
+  },
+  {
+   "id": "f43",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Traffico/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 47850,
+   "sha256": "2ad6c906c4fbfa8968859cf927d47cb2f0f31e4402fd7dfb36307aed62503eed"
+  },
+  {
+   "id": "f44",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "Traffico/libTraffico.so",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 19996,
+   "sha256": "7bacf3330e8e49eaf023cb451cb24bd4eb7720b5768fa4a00e700ddf6310ca76"
+  },
+  {
+   "id": "f45",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Auto/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 50133,
+   "sha256": "c16513a70a2f0387bc312bd2919b938e761c241237fa805b8a15acf966c940cc"
+  },
+  {
+   "id": "f46",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Auto/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "6e91eaac797f866a29d0499942b59b7142a6acf837dc6291c715176ea04db85c"
+  },
+  {
+   "id": "f47",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Carburanti/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 50032,
+   "sha256": "ec7839fc5571c10580eb514621866d3e5dc4a9497648c0b20c0ae41807662c05"
+  },
+  {
+   "id": "f48",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Carburanti/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "6e91eaac797f866a29d0499942b59b7142a6acf837dc6291c715176ea04db85c"
+  },
+  {
+   "id": "f49",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Locali/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 51190,
+   "sha256": "c5d0455e1bbbf62949d7feeec88f41bc3cae0fdaedc1332bd8522099d2737860"
+  },
+  {
+   "id": "f50",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Locali/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "6e91eaac797f866a29d0499942b59b7142a6acf837dc6291c715176ea04db85c"
+  },
+  {
+   "id": "f51",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Meteo/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48082,
+   "sha256": "2c83d7b8d199880502d46d208c53ee2fdf37616e1dadcdd97da01749108006dd"
+  },
+  {
+   "id": "f52",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Meteo/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "6e91eaac797f866a29d0499942b59b7142a6acf837dc6291c715176ea04db85c"
+  },
+  {
+   "id": "f53",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Notizie/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48475,
+   "sha256": "424fca53db5dfefe45c91507eb6a744b05578c994f531f9d9cd4f560e582f9c3"
+  },
+  {
+   "id": "f54",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Notizie/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 38,
+   "sha256": "6e91eaac797f866a29d0499942b59b7142a6acf837dc6291c715176ea04db85c"
+  },
+  {
+   "id": "f55",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/bmw/Traffico/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48481,
+   "sha256": "3c84fe2c20210c8f91feaf7dbebb3c191c7128b5b51fe5ff8095be9782cf5b15"
+  },
+  {
+   "id": "f56",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Auto/Auto_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 7162,
+   "sha256": "a87c09e6fc63172ecb44158b7d4077be1e640e817bd994bf0c6467dc49280145"
+  },
+  {
+   "id": "f57",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Auto/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 50579,
+   "sha256": "452cd2326cc4f4d67cdfda41e111c7f8cda1e16fe173de9d33234949f66b4f58"
+  },
+  {
+   "id": "f58",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Auto/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 39,
+   "sha256": "db15be89bd4f7fead4bf64849802bd8bd0218d4952dd6179e8c9cb140bab4b04"
+  },
+  {
+   "id": "f59",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Carburanti/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 50491,
+   "sha256": "09c3a6b7e1b50337bf68da2aea41eaaee38a2c0e6ed96c367cd1e93303484dbd"
+  },
+  {
+   "id": "f60",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Carburanti/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 39,
+   "sha256": "db15be89bd4f7fead4bf64849802bd8bd0218d4952dd6179e8c9cb140bab4b04"
+  },
+  {
+   "id": "f61",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Locali/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 51531,
+   "sha256": "bf611803fbb7eaf51b2c57c47b402ef992dfd6799058cd87392d382def420107"
+  },
+  {
+   "id": "f62",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Locali/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 39,
+   "sha256": "db15be89bd4f7fead4bf64849802bd8bd0218d4952dd6179e8c9cb140bab4b04"
+  },
+  {
+   "id": "f63",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Meteo/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48526,
+   "sha256": "f3bba82844523243d17246e6eee80598f497f4bc4d0ee1967a8f9cea2a9db9ca"
+  },
+  {
+   "id": "f64",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Meteo/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 39,
+   "sha256": "db15be89bd4f7fead4bf64849802bd8bd0218d4952dd6179e8c9cb140bab4b04"
+  },
+  {
+   "id": "f65",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Notizie/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48939,
+   "sha256": "c37ad39a88d8711f074220db4ce576b1386dd2e3c753795e87cfe9c734510f37"
+  },
+  {
+   "id": "f66",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Notizie/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 39,
+   "sha256": "db15be89bd4f7fead4bf64849802bd8bd0218d4952dd6179e8c9cb140bab4b04"
+  },
+  {
+   "id": "f67",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Traffico/Traffico_ALL_Images.zip",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 6480,
+   "sha256": "eb06f86ee1cd3055a8e8334fecf2ca5fe5318c299311bb169092f460c5dbec0c"
+  },
+  {
+   "id": "f68",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/mini/Traffico/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48944,
+   "sha256": "bd86fd79f2bcc540cac5b56b06ccfe780db19e23a2fd854b827e344279d97018"
+  },
+  {
+   "id": "f69",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Auto/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 49870,
+   "sha256": "1abe865b1f54c03a2ef4426627b43ea99e8b834c39ae84172fe1f5f18ed046cc"
+  },
+  {
+   "id": "f70",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Auto/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 40,
+   "sha256": "2b30b4045f27d70da4cedd9cec95513d6fe4732c8fa9d717f80d8a0795e468cd"
+  },
+  {
+   "id": "f71",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Carburanti/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 49767,
+   "sha256": "1477bf9ba9a1324ae351fe19a000becb5f73dee0ca87d16f62767033edcb0ad6"
+  },
+  {
+   "id": "f72",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Carburanti/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 40,
+   "sha256": "2b30b4045f27d70da4cedd9cec95513d6fe4732c8fa9d717f80d8a0795e468cd"
+  },
+  {
+   "id": "f73",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Locali/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 51000,
+   "sha256": "6b80413aadcb183b1042c4b2bcb0cdbb7144a80feab76084029828f8aee88c82"
+  },
+  {
+   "id": "f74",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Locali/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 40,
+   "sha256": "2b30b4045f27d70da4cedd9cec95513d6fe4732c8fa9d717f80d8a0795e468cd"
+  },
+  {
+   "id": "f75",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Meteo/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 47811,
+   "sha256": "e397e9fa2f88185dbd369b162146d07f9f7cc9a02d1375eb549334bf01697735"
+  },
+  {
+   "id": "f76",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Meteo/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 40,
+   "sha256": "2b30b4045f27d70da4cedd9cec95513d6fe4732c8fa9d717f80d8a0795e468cd"
+  },
+  {
+   "id": "f77",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Notizie/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48225,
+   "sha256": "e9bb23e7f2c606e427e2664c5a1853143b223c73e9dc7023a9551852b3e69594"
+  },
+  {
+   "id": "f78",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Notizie/attesa.txt",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 40,
+   "sha256": "2b30b4045f27d70da4cedd9cec95513d6fe4732c8fa9d717f80d8a0795e468cd"
+  },
+  {
+   "id": "f79",
+   "url": "https://github.com/deathwalker80/idrive-plus/releases/download/v2.37/USB_v28.zip",
+   "name": "USB_v28.zip",
+   "member": "marche/supra/Traffico/attesa.png",
+   "archive": {
+    "bytes": 1238433,
+    "sha256": "87b087b7787d018bcb3ed58a93c2018d7f02ec71e0b17b86ec05f3d192c7d45d"
+   },
+   "bytes": 48230,
+   "sha256": "2f14099a3b012eae728fd097fa54da826fdd6f4bf0cfa8624c186f2cc80bb1cd"
+  }
+ ],
+ "changes": [
+  "/fs/sda0, the system partition, is made writable for the install. The project leaves it so until the head unit restarts.",
+  "Six plugin folders are added under /opt/hmi/ID5/data/ro/Plugins: Meteo, Notizie, Locali, Carburanti, Traffico and Auto. Each holds a program that runs inside iDrive, its menu files and a waiting page.",
+  "On a second install the files in those six folders are written over. The program in use is renamed to lib<name>.so.vecchia_<number> and stays in the folder until the next install deletes it.",
+  "If the project's old test plugin MeteoProva is there, the script moves it to /opt/aa/plugins_off.",
+  "While a USB stick is plugged in, each of the six plugins adds lines to its own log file (<name>.log, for example Meteo.log) at the top of that stick.",
+  "After the restart the online services menu of iDrive has six new entries: Weather, News, Local news, Fuel, Traffic and Vehicle status. The Weather plugin also reads car data (fuel, kilometres, doors, windows) and sends it to the phone app over the car's Wi-Fi."
+ ],
+ "risks": [
+  "The project's words: 'Personal project, not affiliated with MINI, BMW or Toyota ... Use at your own risk.'",
+  "The project's words: 'BMW AND SUPRA: STILL TO BE CHECKED ON A REAL CAR'. On the 10.25 inch screen the pages 'need recalibrating'.",
+  "Six programs run inside the program that draws iDrive. A fault in one can take iDrive down with it. The project has an off switch (the file /opt/aa/ponte.disable) and counts short starts, but that count is lost at a full restart.",
+  "The project reported iDrive slowdowns with an earlier pack and changed how often the plugins look for the phone.",
+  "If the install script stops on an ERROR line, some of the six plugins may already be copied. Remove moves all six out again.",
+  "A second install writes over the six folders and keeps no copy. The toolbox cannot copy whole folders to this computer either.",
+  "The install script takes the first USB stick it finds, which is why only the toolbox's stick may be in the car.",
+  "The system partition stays writable until the restart. Only after a failed step does the toolbox offer mount -ur /fs/sda0, a command borrowed from the Android Auto add-on for this head unit.",
+  "The install and the removal run scripts from the USB stick, and the install script copies everything in six folders of the stick to the head unit. So the toolbox compares all 79 files on the stick in the car with the checked download, in the check and again right before each script runs. It refuses a second stick in the car, and a stick with any other file in those folders.",
+  "Remove moves the six folders to /opt/aa/plugins_off on the head unit. It needs the same stick. Putting them back is a job by hand over SSH.",
+  "Its licence allows personal use only: charging for this install is not allowed."
+ ],
+ "after": "Install one phone app, open it once with the phone on the car's Android Auto Wi-Fi, and look for the six new entries in the online services menu.",
+ "stick": [
+  {
+   "do": "hand",
+   "title": "Use a FAT32 stick",
+   "text": "Pick a FAT32 USB stick. The toolbox writes the 79 files of the pack, as 3 files and 7 folders at the top of it, next to what is already there; a file with the same name is written over."
+  },
+  {
+   "do": "stick",
+   "title": "Write 00-installa.sh",
+   "file": "f01",
+   "to": "00-installa.sh",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write 10-togli.sh",
+   "file": "f02",
+   "to": "10-togli.sh",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Auto/Auto.manifest",
+   "file": "f03",
+   "to": "Auto/Auto.manifest",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Auto/Auto.xml",
+   "file": "f04",
+   "to": "Auto/Auto.xml",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Auto/Auto_ALL_Images.zip",
+   "file": "f05",
+   "to": "Auto/Auto_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Auto/Auto_ALL_Texts.zip",
+   "file": "f06",
+   "to": "Auto/Auto_ALL_Texts.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Auto/attesa.png",
+   "file": "f07",
+   "to": "Auto/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Auto/attesa.txt",
+   "file": "f08",
+   "to": "Auto/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Auto/libAuto.so",
+   "file": "f09",
+   "to": "Auto/libAuto.so",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Carburanti/Carburanti.manifest",
+   "file": "f10",
+   "to": "Carburanti/Carburanti.manifest",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Carburanti/Carburanti.xml",
+   "file": "f11",
+   "to": "Carburanti/Carburanti.xml",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Carburanti/Carburanti_ALL_Images.zip",
+   "file": "f12",
+   "to": "Carburanti/Carburanti_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Carburanti/Carburanti_ALL_Texts.zip",
+   "file": "f13",
+   "to": "Carburanti/Carburanti_ALL_Texts.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Carburanti/attesa.png",
+   "file": "f14",
+   "to": "Carburanti/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Carburanti/attesa.txt",
+   "file": "f15",
+   "to": "Carburanti/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Carburanti/libCarburanti.so",
+   "file": "f16",
+   "to": "Carburanti/libCarburanti.so",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Locali/Locali.manifest",
+   "file": "f17",
+   "to": "Locali/Locali.manifest",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Locali/Locali.xml",
+   "file": "f18",
+   "to": "Locali/Locali.xml",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Locali/Locali_ALL_Images.zip",
+   "file": "f19",
+   "to": "Locali/Locali_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Locali/Locali_ALL_Texts.zip",
+   "file": "f20",
+   "to": "Locali/Locali_ALL_Texts.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Locali/attesa.png",
+   "file": "f21",
+   "to": "Locali/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Locali/attesa.txt",
+   "file": "f22",
+   "to": "Locali/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Locali/libLocali.so",
+   "file": "f23",
+   "to": "Locali/libLocali.so",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Meteo/Meteo.manifest",
+   "file": "f24",
+   "to": "Meteo/Meteo.manifest",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Meteo/Meteo.xml",
+   "file": "f25",
+   "to": "Meteo/Meteo.xml",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Meteo/Meteo_ALL_Images.zip",
+   "file": "f26",
+   "to": "Meteo/Meteo_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Meteo/Meteo_ALL_Texts.zip",
+   "file": "f27",
+   "to": "Meteo/Meteo_ALL_Texts.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Meteo/attesa.png",
+   "file": "f28",
+   "to": "Meteo/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Meteo/attesa.txt",
+   "file": "f29",
+   "to": "Meteo/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Meteo/libMeteo.so",
+   "file": "f30",
+   "to": "Meteo/libMeteo.so",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Notizie/Notizie.manifest",
+   "file": "f31",
+   "to": "Notizie/Notizie.manifest",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Notizie/Notizie.xml",
+   "file": "f32",
+   "to": "Notizie/Notizie.xml",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Notizie/Notizie_ALL_Images.zip",
+   "file": "f33",
+   "to": "Notizie/Notizie_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Notizie/Notizie_ALL_Texts.zip",
+   "file": "f34",
+   "to": "Notizie/Notizie_ALL_Texts.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Notizie/attesa.png",
+   "file": "f35",
+   "to": "Notizie/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Notizie/attesa.txt",
+   "file": "f36",
+   "to": "Notizie/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Notizie/libNotizie.so",
+   "file": "f37",
+   "to": "Notizie/libNotizie.so",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write README-v28.txt",
+   "file": "f38",
+   "to": "README-v28.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Traffico/Traffico.manifest",
+   "file": "f39",
+   "to": "Traffico/Traffico.manifest",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Traffico/Traffico.xml",
+   "file": "f40",
+   "to": "Traffico/Traffico.xml",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Traffico/Traffico_ALL_Images.zip",
+   "file": "f41",
+   "to": "Traffico/Traffico_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Traffico/Traffico_ALL_Texts.zip",
+   "file": "f42",
+   "to": "Traffico/Traffico_ALL_Texts.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Traffico/attesa.png",
+   "file": "f43",
+   "to": "Traffico/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write Traffico/libTraffico.so",
+   "file": "f44",
+   "to": "Traffico/libTraffico.so",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Auto/attesa.png",
+   "file": "f45",
+   "to": "marche/bmw/Auto/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Auto/attesa.txt",
+   "file": "f46",
+   "to": "marche/bmw/Auto/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Carburanti/attesa.png",
+   "file": "f47",
+   "to": "marche/bmw/Carburanti/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Carburanti/attesa.txt",
+   "file": "f48",
+   "to": "marche/bmw/Carburanti/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Locali/attesa.png",
+   "file": "f49",
+   "to": "marche/bmw/Locali/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Locali/attesa.txt",
+   "file": "f50",
+   "to": "marche/bmw/Locali/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Meteo/attesa.png",
+   "file": "f51",
+   "to": "marche/bmw/Meteo/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Meteo/attesa.txt",
+   "file": "f52",
+   "to": "marche/bmw/Meteo/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Notizie/attesa.png",
+   "file": "f53",
+   "to": "marche/bmw/Notizie/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Notizie/attesa.txt",
+   "file": "f54",
+   "to": "marche/bmw/Notizie/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/bmw/Traffico/attesa.png",
+   "file": "f55",
+   "to": "marche/bmw/Traffico/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Auto/Auto_ALL_Images.zip",
+   "file": "f56",
+   "to": "marche/mini/Auto/Auto_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Auto/attesa.png",
+   "file": "f57",
+   "to": "marche/mini/Auto/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Auto/attesa.txt",
+   "file": "f58",
+   "to": "marche/mini/Auto/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Carburanti/attesa.png",
+   "file": "f59",
+   "to": "marche/mini/Carburanti/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Carburanti/attesa.txt",
+   "file": "f60",
+   "to": "marche/mini/Carburanti/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Locali/attesa.png",
+   "file": "f61",
+   "to": "marche/mini/Locali/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Locali/attesa.txt",
+   "file": "f62",
+   "to": "marche/mini/Locali/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Meteo/attesa.png",
+   "file": "f63",
+   "to": "marche/mini/Meteo/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Meteo/attesa.txt",
+   "file": "f64",
+   "to": "marche/mini/Meteo/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Notizie/attesa.png",
+   "file": "f65",
+   "to": "marche/mini/Notizie/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Notizie/attesa.txt",
+   "file": "f66",
+   "to": "marche/mini/Notizie/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Traffico/Traffico_ALL_Images.zip",
+   "file": "f67",
+   "to": "marche/mini/Traffico/Traffico_ALL_Images.zip",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/mini/Traffico/attesa.png",
+   "file": "f68",
+   "to": "marche/mini/Traffico/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Auto/attesa.png",
+   "file": "f69",
+   "to": "marche/supra/Auto/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Auto/attesa.txt",
+   "file": "f70",
+   "to": "marche/supra/Auto/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Carburanti/attesa.png",
+   "file": "f71",
+   "to": "marche/supra/Carburanti/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Carburanti/attesa.txt",
+   "file": "f72",
+   "to": "marche/supra/Carburanti/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Locali/attesa.png",
+   "file": "f73",
+   "to": "marche/supra/Locali/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Locali/attesa.txt",
+   "file": "f74",
+   "to": "marche/supra/Locali/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Meteo/attesa.png",
+   "file": "f75",
+   "to": "marche/supra/Meteo/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Meteo/attesa.txt",
+   "file": "f76",
+   "to": "marche/supra/Meteo/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Notizie/attesa.png",
+   "file": "f77",
+   "to": "marche/supra/Notizie/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Notizie/attesa.txt",
+   "file": "f78",
+   "to": "marche/supra/Notizie/attesa.txt",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "stick",
+   "title": "Write marche/supra/Traffico/attesa.png",
+   "file": "f79",
+   "to": "marche/supra/Traffico/attesa.png",
+   "from": "chiavetta/README-v28.txt:82"
+  },
+  {
+   "do": "hand",
+   "title": "Plug the stick into the car",
+   "text": "Eject the stick safely, then plug it into the car's USB port with iDrive on. Take every other USB stick out of the car."
+  }
+ ],
+ "check": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "chiavetta/00-installa.sh:26"
+  },
+  {
+   "do": "run",
+   "title": "See that the path the project's mount command uses is there",
+   "command": "test -d /net/hu-omap/fs/sda0 && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "This login cannot reach /net/hu-omap/fs/sda0, the path the project's own mount command uses, so nothing is installed.",
+   "writes": false,
+   "from": "chiavetta/README-v28.txt:84"
+  },
+  {
+   "do": "run",
+   "title": "Look for wireless Android Auto, which iDrive Plus needs",
+   "command": "test -d /opt/hmi/ID5/data/ro/Plugins/NbtAad && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "Wireless Android Auto (nbt-aad) is not on this head unit: /opt/hmi/ID5/data/ro/Plugins/NbtAad is missing. Install it on the Android Auto page first.",
+   "writes": false,
+   "from": "chiavetta/00-installa.sh:26"
+  },
+  {
+   "do": "run",
+   "title": "Look for the switch that keeps the plugins off",
+   "command": "test -e /opt/aa/ponte.disable && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "The file /opt/aa/ponte.disable is on this head unit, so the plugins would stay off after the install. Someone switched iDrive Plus off on purpose, or an earlier Remove could not move a plugin folder. Find out why; deleting the file is a job by hand over SSH.",
+   "writes": false,
+   "from": "chiavetta/00-installa.sh:54"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the checked download",
+   "at": "/mnt/umass*",
+   "exact": true,
+   "from": "chiavetta/00-installa.sh:28-32"
+  }
+ ],
+ "install": [
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -o remount rw /net/hu-omap/fs/sda0",
+   "writes": true,
+   "from": "chiavetta/README-v28.txt:84"
+  },
+  {
+   "do": "run",
+   "title": "Run the project's install script for the chosen phone app",
+   "by": "brand",
+   "commands": {
+    "nbt": "sh /mnt/umass*/00-installa.sh",
+    "mini": "sh /mnt/umass*/00-installa.sh mini",
+    "bmw": "sh /mnt/umass*/00-installa.sh bmw",
+    "supra": "sh /mnt/umass*/00-installa.sh supra"
+   },
+   "expect": "DONE - NOW REBOOT",
+   "refuseIf": "^WARNING: cannot move",
+   "onRefuse": "The six plugins were copied, but the project's old test plugin MeteoProva could not be moved out of the Plugins folder. The project says to remove it by hand: move it to /opt/aa/plugins_off over SSH, then restart iDrive.",
+   "onFail": "00-installa.sh stopped on an ERROR line. It may have stopped part-way, with some of the six plugins already copied. Read its output in the log. Remove moves what was copied out again.",
+   "timeoutMs": 300000,
+   "writes": true,
+   "from": "chiavetta/README-v28.txt:86-90"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "rescue": true,
+   "borrowed": "Sq00ky/Supra-iDrive6-Android-Auto, milestone-7/tools/pf_aa.cpp:169 (the Android Auto add-on for this head unit)",
+   "from": "Sq00ky--Supra-iDrive6-Android-Auto/milestone-7/tools/pf_aa.cpp:169"
+  },
+  {
+   "do": "hand",
+   "title": "Restart iDrive",
+   "text": "Hold the power button for about 30 seconds until iDrive restarts. Temporary SSH is off after a restart: turn it on again with the Bavarian SSH Client, then press Check connection here, before the next step."
+  },
+  {
+   "do": "hand",
+   "title": "Install one phone app",
+   "text": "On the phone install only one of the apps: NBT Plus from the Play Store, or the MINI Plus, BMW Plus or Supra Plus file from the project's Releases page on GitHub. Two apps together fight over the link with iDrive. Open the app once with the phone on the car's Android Auto Wi-Fi."
+  }
+ ],
+ "verify": [
+  {
+   "do": "run",
+   "title": "See the six plugin programs in place",
+   "command": "test -f /opt/hmi/ID5/data/ro/Plugins/Meteo/libMeteo.so && test -f /opt/hmi/ID5/data/ro/Plugins/Notizie/libNotizie.so && test -f /opt/hmi/ID5/data/ro/Plugins/Locali/libLocali.so && test -f /opt/hmi/ID5/data/ro/Plugins/Carburanti/libCarburanti.so && test -f /opt/hmi/ID5/data/ro/Plugins/Traffico/libTraffico.so && test -f /opt/hmi/ID5/data/ro/Plugins/Auto/libAuto.so && echo all-six || echo missing",
+   "expect": "^all-six$",
+   "onFail": "Not all six plugin programs are in the Plugins folder. Read the output of the install script in the log.",
+   "writes": false,
+   "from": "chiavetta/00-installa.sh:34-46"
+  },
+  {
+   "do": "run",
+   "title": "Read the Weather plugin's log",
+   "command": "cat /dev/shmem/Meteo.log",
+   "onFail": "The Weather plugin wrote no log, so iDrive did not start it. Look whether /opt/aa/ponte.disable exists, and whether iDrive was restarted after the install.",
+   "writes": false,
+   "from": "chiavetta/00-installa.sh:61"
+  },
+  {
+   "do": "ask",
+   "title": "Look at the iDrive menu",
+   "text": "Open the online services menu (MINI Connected, ConnectedDrive or Toyota Supra Connect). Are Weather, News, Local news, Fuel, Traffic and Vehicle status there?",
+   "no": "The entries are not in the menu. The project tried the menu on a MINI only; on BMW and Supra it still has to be checked. The log of the Weather plugin is in the step above. Remove takes the six plugins out again."
+  }
+ ],
+ "remove": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "chiavetta/10-togli.sh:4"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the checked download",
+   "at": "/mnt/umass*",
+   "exact": true,
+   "from": "chiavetta/10-togli.sh:5"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -o remount rw /net/hu-omap/fs/sda0",
+   "writes": true,
+   "from": "chiavetta/README-v28.txt:84"
+  },
+  {
+   "do": "run",
+   "title": "Move the six plugins out of iDrive",
+   "command": "sh /mnt/umass*/10-togli.sh",
+   "expect": "NOW BY HAND - REBOOT",
+   "refuseIf": "^WARNING",
+   "onRefuse": "A plugin folder could not be moved, so the script switched all six off with /opt/aa/ponte.disable instead. Read its output in the log.",
+   "onFail": "10-togli.sh did not finish. Read its output in the log.",
+   "writes": true,
+   "from": "chiavetta/README-v28.txt:100"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "rescue": true,
+   "borrowed": "Sq00ky/Supra-iDrive6-Android-Auto, milestone-7/tools/pf_aa.cpp:169 (the Android Auto add-on for this head unit)",
+   "from": "Sq00ky--Supra-iDrive6-Android-Auto/milestone-7/tools/pf_aa.cpp:169"
+  },
+  {
+   "do": "hand",
+   "title": "Restart iDrive",
+   "text": "Hold the power button for about 30 seconds until iDrive restarts. The six entries are gone after the restart."
+  }
+ ]
+}

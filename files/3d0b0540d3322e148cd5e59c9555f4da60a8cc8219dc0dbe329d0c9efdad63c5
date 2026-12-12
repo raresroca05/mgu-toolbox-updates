@@ -1,0 +1,398 @@
+{
+ "schema": 1,
+ "key": "ftojke/BMW-iDrive6-CarPlay-HUD/carplay-hud",
+ "unit": "nbt",
+ "title": "CarPlay arrows on HUD and cluster",
+ "source": {
+  "repo": "ftojke/BMW-iDrive6-CarPlay-HUD",
+  "commit": "97b91338789a93c3638f1895ddc2ed5ee5f194f9"
+ },
+ "licence": {
+  "id": "PolyForm-Noncommercial-1.0.0",
+  "paidInstalls": false
+ },
+ "worksOn": "iDrive 6 with firmware NBTevo_Y21432J, the fully digital 6WB cluster and a head-up display. Tried on one G30 only. The arrows go to the cluster over the car's Ethernet, so an F-series car most likely shows nothing.",
+ "needs": [
+  "Temporary SSH is on, and the login is on the HMI address (the hu-omap board).",
+  "Wireless CarPlay already works on this car: the hook only loads into the wireless CarPlay program.",
+  "Apple Maps or Google Maps on the iPhone. Waze on iPhone sends no turns."
+ ],
+ "tick": [
+  "The iPhone is disconnected from CarPlay, or CarPlay is switched off on the phone"
+ ],
+ "files": [
+  {
+   "id": "hook",
+   "path": "build/libnbt_carplay_hud_real.so",
+   "bytes": 1214023,
+   "sha256": "cd1043fc10ee1cec7bf4bea8c555ea14a97643ed5457950f3f8b573a85a5a48e"
+  },
+  {
+   "id": "wrapper",
+   "path": "hook/mm-ipod-wrapper.sh",
+   "bytes": 2209,
+   "sha256": "6a85d18b94847f4849507ca682c35f8e83035c79dbd9d37e780869a3be5f13ab"
+  },
+  {
+   "id": "ident",
+   "path": "hook/iap2_ident.cfgfrag",
+   "bytes": 276,
+   "sha256": "d3084127c4a7e74279b03751c55b52f166eda7842de3bdeb51f9909898fc2044"
+  }
+ ],
+ "changes": [
+  "/fs/sda0, the system partition, is writable during the install and read-only again at the end.",
+  "/fs/sda0/opt/aa-cp/ is added, with the hook libnbt_carplay_hud.so and the script mm-ipod-wrapper.sh.",
+  "/fs/sda0/opt/conn/bin/carplay/mm-ipod, the CarPlay program, is renamed to mm-ipod.real and the wrapper script takes its place.",
+  "/var/opt/conn/carplay/iap2_Wifi.cfg gets an [ident] section at its end. A copy of the old file is kept next to it as iap2_Wifi.cfg.orig."
+ ],
+ "risks": [
+  "The project's own words: if you break something, only BMW can reflash your head unit.",
+  "The CarPlay program is replaced by a shell script. If mm-ipod.real goes missing or the script is damaged, CarPlay cannot start.",
+  "If a step fails or is stopped between setting the CarPlay program aside and putting the wrapper in its place, the toolbox puts the stock program back with the project's own uninstall line, then looks whether it is there.",
+  "Copies of the files the install replaces are saved on this computer, but the toolbox has no button that puts one back: that is a job by hand over SSH.",
+  "The self-test only proves that loading the hook does not crash a throwaway program on this head unit. It does not prove the arrows show.",
+  "The project's own rollback tool also stops a running CarPlay program first. These steps follow the project's written uninstall, which does not: restart the head unit right after Remove.",
+  "Remove puts back the settings file kept at install time, which also undoes any change the car made to it since then."
+ ],
+ "after": "Restart the head unit: hold the volume knob down for about 30 seconds. Then connect the iPhone and start a route in Apple Maps or Google Maps.",
+ "check": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "install.md:34"
+  },
+  {
+   "do": "run",
+   "title": "Show this head unit's firmware",
+   "command": "cat /opt/sys/etc/nbt_version.txt",
+   "okCodes": [
+    0,
+    1,
+    2
+   ],
+   "writes": false,
+   "from": "toolbox src/main/id6.js:33"
+  },
+  {
+   "do": "run",
+   "title": "Look for the 6WA cluster arrows of another project",
+   "command": "test -e /fs/sda0/opt/carplay-6wa && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "The CarPlay arrows for the 6WA cluster are installed. Remove them first: only one CarPlay add-on may be on.",
+   "writes": false,
+   "from": "zelnkup--bmw-carplay-cluster-navigation/install.sh:24"
+  },
+  {
+   "do": "run",
+   "title": "Look for CarPlay Advanced",
+   "command": "test -e /var/opt/hmi/data/rw/carplaymenu && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "CarPlay Advanced is installed. Remove it on the CarPlay page first: only one CarPlay add-on may be on.",
+   "writes": false,
+   "from": "st1ng--nbtevo-carplay-advanced/carplay-advanced.sh:40-42"
+  },
+  {
+   "do": "run",
+   "title": "See that these arrows are not installed already",
+   "command": "test -e /fs/sda0/opt/aa-cp/libnbt_carplay_hud.so && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "These arrows are already on this head unit. Press Remove first if you want to install them again.",
+   "writes": false,
+   "from": "install.md:46"
+  },
+  {
+   "do": "run",
+   "title": "Look for a CarPlay program another add-on set aside",
+   "command": "test -e /fs/sda0/opt/conn/bin/carplay/mm-ipod.real && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "A file named mm-ipod.real is already there, so another add-on changed the CarPlay program. Remove that add-on first.",
+   "writes": false,
+   "from": "tools/go.ps1:62-73"
+  },
+  {
+   "do": "run",
+   "title": "See that the CarPlay settings file is there",
+   "command": "test -f /var/opt/conn/carplay/iap2_Wifi.cfg && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "There is no CarPlay settings file (/var/opt/conn/carplay/iap2_Wifi.cfg) on this head unit, so wireless CarPlay was never set up here. Nothing is installed.",
+   "writes": false,
+   "from": "install.md:59"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the CarPlay driver with the tested car's",
+   "path": "/opt/conn/lib/carplay/ipod-drvr-iap2.so",
+   "is": [
+    "3512652c1d88a26512f82548327090c2a4f174680a4eaf23dfcceaeb82aaea4c"
+   ],
+   "onFail": "This head unit's CarPlay driver is not the one of the tested car (firmware NBTevo_Y21432J). The arrows would not show on it, so nothing is installed.",
+   "from": "tools/go.ps1:57-60"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the CarPlay program with the stock one",
+   "path": "/opt/conn/bin/carplay/mm-ipod",
+   "is": [
+    "d3f7c8973feff37d512ba92baf42d40ce8a2626fe38fdf17e7da10db320bb36f"
+   ],
+   "onFail": "The CarPlay program on this head unit is not the stock one this add-on was made for, so nothing is installed.",
+   "from": "p0/baseline_hashes.txt:5"
+  }
+ ],
+ "install": [
+  {
+   "do": "save",
+   "title": "Copy the stock CarPlay program to this computer",
+   "path": "/opt/conn/bin/carplay/mm-ipod",
+   "from": "tools/install_hook.ps1:48-52"
+  },
+  {
+   "do": "save",
+   "title": "Copy the CarPlay settings file to this computer",
+   "path": "/var/opt/conn/carplay/iap2_Wifi.cfg",
+   "from": "tools/install_hook.ps1:79"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -uw /fs/sda0",
+   "writes": true,
+   "from": "install.md:44"
+  },
+  {
+   "do": "run",
+   "title": "Make the folder for the hook",
+   "command": "mkdir -p /fs/sda0/opt/aa-cp",
+   "writes": true,
+   "from": "install.md:45"
+  },
+  {
+   "do": "put",
+   "title": "Send the hook",
+   "file": "hook",
+   "to": "/fs/sda0/opt/aa-cp/libnbt_carplay_hud.so",
+   "mode": "0755",
+   "from": "install.md:46-48"
+  },
+  {
+   "do": "put",
+   "title": "Send the wrapper script",
+   "file": "wrapper",
+   "to": "/fs/sda0/opt/aa-cp/mm-ipod-wrapper.sh",
+   "mode": "0755",
+   "from": "install.md:47-48"
+  },
+  {
+   "do": "hash",
+   "title": "See the hook at the path the CarPlay program loads it from",
+   "path": "/opt/aa-cp/libnbt_carplay_hud.so",
+   "is": [
+    "cd1043fc10ee1cec7bf4bea8c555ea14a97643ed5457950f3f8b573a85a5a48e"
+   ],
+   "onFail": "The hook is not at /opt/aa-cp/libnbt_carplay_hud.so, where the self-test and the wrapper load it from, so the CarPlay program was left alone. Press Remove to take the two new files off again.",
+   "from": "hook/mm-ipod-wrapper.sh:16"
+  },
+  {
+   "do": "run",
+   "title": "Self-test: load the hook into a throwaway program",
+   "command": "LD_PRELOAD=/opt/aa-cp/libnbt_carplay_hud.so NBT_CARPLAY_SELFTEST=1 /bin/uname && echo \"rc=$?\"",
+   "expect": "QNX[\\s\\S]*rc=0",
+   "onFail": "The hook did not pass its own self-test on this head unit, so the CarPlay program was left alone. Press Remove to take the two new files off again.",
+   "writes": true,
+   "from": "install.md:50-51"
+  },
+  {
+   "do": "run",
+   "title": "Set the stock CarPlay program aside as mm-ipod.real",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod.real || mv /fs/sda0/opt/conn/bin/carplay/mm-ipod /fs/sda0/opt/conn/bin/carplay/mm-ipod.real",
+   "writes": true,
+   "from": "install.md:54"
+  },
+  {
+   "do": "run",
+   "title": "Put the wrapper in the CarPlay program's place",
+   "command": "cp /fs/sda0/opt/aa-cp/mm-ipod-wrapper.sh /fs/sda0/opt/conn/bin/carplay/mm-ipod",
+   "onFail": "The wrapper could not be put in place. The toolbox now puts the stock CarPlay program back: the lines below say whether that worked.",
+   "writes": true,
+   "from": "install.md:55"
+  },
+  {
+   "do": "run",
+   "title": "Let the wrapper be run",
+   "command": "chmod 755 /fs/sda0/opt/conn/bin/carplay/mm-ipod",
+   "writes": true,
+   "from": "install.md:56"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: put the stock CarPlay program back",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod.real && mv -f /fs/sda0/opt/conn/bin/carplay/mm-ipod.real /fs/sda0/opt/conn/bin/carplay/mm-ipod",
+   "okCodes": [
+    0,
+    1
+   ],
+   "writes": true,
+   "from": "install.md:76",
+   "rescue": true
+  },
+  {
+   "do": "run",
+   "title": "After a failure: see that the CarPlay program is in its place",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "The CarPlay program is not in its place, so CarPlay cannot start. Do not restart the head unit. A copy of it is saved on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "writes": false,
+   "from": "install.md:76",
+   "rescue": true
+  },
+  {
+   "do": "run",
+   "title": "Keep one copy of the settings file on the head unit",
+   "command": "test -f /var/opt/conn/carplay/iap2_Wifi.cfg.orig || cp /var/opt/conn/carplay/iap2_Wifi.cfg /var/opt/conn/carplay/iap2_Wifi.cfg.orig",
+   "writes": true,
+   "from": "install.md:59-60"
+  },
+  {
+   "do": "run",
+   "title": "Add the route guidance lines to the settings file",
+   "command": "grep -q '^\\[ident\\]' /var/opt/conn/carplay/iap2_Wifi.cfg || cat >> /var/opt/conn/carplay/iap2_Wifi.cfg",
+   "input": "ident",
+   "writes": true,
+   "from": "tools/install_hook.ps1:81"
+  },
+  {
+   "do": "run",
+   "title": "Flush the writes to disk",
+   "command": "sync",
+   "writes": true,
+   "always": true,
+   "from": "tools/install_hook.ps1:88"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "always": true,
+   "from": "install.md:63"
+  }
+ ],
+ "verify": [
+  {
+   "do": "run",
+   "title": "Show how the system partition is mounted now",
+   "command": "mount | grep sda0",
+   "writes": false,
+   "from": "tools/install_hook.ps1:90"
+  },
+  {
+   "do": "run",
+   "title": "List the wrapper, the stock program and the hook folder",
+   "command": "ls -l /opt/conn/bin/carplay/mm-ipod /opt/conn/bin/carplay/mm-ipod.real /opt/aa-cp/",
+   "writes": false,
+   "from": "tools/install_hook.ps1:91"
+  },
+  {
+   "do": "run",
+   "title": "See the route guidance lines in the settings file",
+   "command": "grep msgs /var/opt/conn/carplay/iap2_Wifi.cfg",
+   "expect": "sendmsgs=0x5200,0x5203[\\s\\S]*recvmsgs=0x5201,0x5202,0x5204",
+   "onFail": "The settings file does not hold the route guidance lines. The arrows will not show. Press Remove, then try the install again.",
+   "writes": false,
+   "from": "tools/install_hook.ps1:85"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the hook on the head unit with the one sent",
+   "path": "/opt/aa-cp/libnbt_carplay_hud.so",
+   "is": [
+    "cd1043fc10ee1cec7bf4bea8c555ea14a97643ed5457950f3f8b573a85a5a48e"
+   ],
+   "from": "tools/go.ps1:51-56"
+  },
+  {
+   "do": "hash",
+   "title": "See that mm-ipod.real is the stock CarPlay program",
+   "path": "/opt/conn/bin/carplay/mm-ipod.real",
+   "is": [
+    "d3f7c8973feff37d512ba92baf42d40ce8a2626fe38fdf17e7da10db320bb36f"
+   ],
+   "from": "p0/baseline_hashes.txt:5"
+  }
+ ],
+ "remove": [
+  {
+   "do": "save",
+   "title": "Copy the current settings file to this computer",
+   "path": "/var/opt/conn/carplay/iap2_Wifi.cfg",
+   "from": "install.md:78"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition writable",
+   "command": "mount -uw /fs/sda0",
+   "writes": true,
+   "from": "install.md:75"
+  },
+  {
+   "do": "run",
+   "title": "Put the stock CarPlay program back over the wrapper",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod.real && mv -f /fs/sda0/opt/conn/bin/carplay/mm-ipod.real /fs/sda0/opt/conn/bin/carplay/mm-ipod",
+   "okCodes": [
+    0,
+    1
+   ],
+   "writes": true,
+   "from": "install.md:76"
+  },
+  {
+   "do": "run",
+   "title": "Delete the hook folder",
+   "command": "rm -rf /fs/sda0/opt/aa-cp",
+   "writes": true,
+   "from": "install.md:77"
+  },
+  {
+   "do": "run",
+   "title": "Put the kept settings file back and delete the copy",
+   "command": "test -f /var/opt/conn/carplay/iap2_Wifi.cfg.orig && cp /var/opt/conn/carplay/iap2_Wifi.cfg.orig /var/opt/conn/carplay/iap2_Wifi.cfg && rm /var/opt/conn/carplay/iap2_Wifi.cfg.orig",
+   "okCodes": [
+    0,
+    1
+   ],
+   "writes": true,
+   "from": "install.md:78"
+  },
+  {
+   "do": "run",
+   "title": "Flush the writes to disk",
+   "command": "sync",
+   "writes": true,
+   "always": true,
+   "from": "tools/rollback_hook.ps1:24"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "always": true,
+   "from": "install.md:79"
+  },
+  {
+   "do": "hash",
+   "title": "See that the CarPlay program is the stock one again",
+   "path": "/opt/conn/bin/carplay/mm-ipod",
+   "is": [
+    "d3f7c8973feff37d512ba92baf42d40ce8a2626fe38fdf17e7da10db320bb36f"
+   ],
+   "onFail": "The CarPlay program is not the stock one after the removal. Do not restart the head unit yet. The install saved a copy of the stock program on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "from": "tools/rollback_hook.ps1:28"
+  }
+ ]
+}

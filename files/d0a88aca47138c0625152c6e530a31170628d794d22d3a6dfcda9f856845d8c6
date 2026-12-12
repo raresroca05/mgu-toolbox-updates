@@ -1,0 +1,416 @@
+{
+ "schema": 1,
+ "key": "zelnkup/bmw-carplay-cluster-navigation/carplay-6wa",
+ "unit": "nbt",
+ "title": "CarPlay turns on the 6WA cluster",
+ "source": {
+  "repo": "zelnkup/bmw-carplay-cluster-navigation",
+  "commit": "b33fe5aeea91098b3dfe14c5acd863bf503e3733"
+ },
+ "licence": {
+  "id": "PolyForm-Noncommercial-1.0.0",
+  "paidInstalls": false
+ },
+ "worksOn": "NBT Evo with wireless CarPlay and the 6WA cluster, which the head unit reaches over MOST. Tried on one BMW F22 with firmware NBTevo_Y24073J only, and marked experimental. Not for G-series cars with an Ethernet cluster.",
+ "needs": [
+  "Temporary SSH is on, and the login is on the HMI address (the hu-omap board).",
+  "Wireless CarPlay already works on this car: the hook only loads into the wireless CarPlay program.",
+  "A USB stick formatted FAT32 or exFAT, written with Write the stick. Keep it: Remove runs uninstall.sh from that stick.",
+  "Apple Maps or Google Maps on the iPhone. Waze on iPhone sends no turns."
+ ],
+ "tick": [
+  "The stick from Write the stick is in the car, and no other stick in the car has a carplay-6wa folder",
+  "This car has the 6WA cluster: the toolbox cannot check the cluster type",
+  "The firmware is NBTevo_Y24073J, the only one it was tried on, or I accept trying it on another"
+ ],
+ "files": [
+  {
+   "id": "install",
+   "path": "install.sh",
+   "bytes": 2810,
+   "sha256": "85a2e3062c553655a057212b4e5ac1c9b284af5f808d988bed4cf4d8972fa094"
+  },
+  {
+   "id": "uninstall",
+   "path": "uninstall.sh",
+   "bytes": 1016,
+   "sha256": "3befb0b7b0310aa07286ac8f7cc9dec930e43321c0cbb3f04c5e23014c76c8c2"
+  },
+  {
+   "id": "sizes",
+   "path": "bin/SIZES",
+   "bytes": 63,
+   "sha256": "c329a39d4aa307ad9b41f29f71e978a2147045101a0ac7e2075b9b27ec4a2588"
+  },
+  {
+   "id": "hook",
+   "path": "bin/librghook.so",
+   "bytes": 21696,
+   "sha256": "5cce82d531dd60d590f148a437189aeec7f244225b4b52369fd7c1469c76fcba"
+  },
+  {
+   "id": "renderer",
+   "path": "bin/hud6wa_probe",
+   "bytes": 104632,
+   "sha256": "d4ad465cc4f4720b9caf2e193db585a4c374a8923b70ac60dae5407ba89a38f7"
+  },
+  {
+   "id": "wrapper",
+   "path": "bin/mm-ipod-wrapper.sh",
+   "bytes": 1731,
+   "sha256": "1a7795c1ac8389d04bf0fd1c41bc8fee71b34f63b6202faabf37c1b259c90a7e"
+  },
+  {
+   "id": "licence",
+   "path": "LICENSE",
+   "bytes": 4563,
+   "sha256": "c0ea4a896d2c8c394b29f9427589996db826cd501c512279ff0ed3ef48fabbe5"
+  },
+  {
+   "id": "notice",
+   "path": "NOTICE",
+   "bytes": 2032,
+   "sha256": "efac1d654da744bc1a39233f3117367d768f2d929fcfc0e0f948963ab1a3ba5f"
+  },
+  {
+   "id": "readme",
+   "path": "README.md",
+   "bytes": 5353,
+   "sha256": "32201d2d4cd9b0eff90b5d89f8a143d2f1c3045a56d9076b1ba5c276178b3125"
+  }
+ ],
+ "changes": [
+  "/fs/sda0, the system partition, is writable while install.sh runs and read-only again at its end.",
+  "/fs/sda0/opt/carplay-6wa/ is added, with the hook librghook.so and the renderer hud6wa_probe (mode 755).",
+  "/fs/sda0/opt/conn/bin/carplay/mm-ipod, the CarPlay program, is renamed to mm-ipod.real and set to mode 755. The wrapper script takes its place, also mode 755.",
+  "No settings file is changed: the project makes no iap2_Wifi.cfg or Connectivity.cfg edits.",
+  "With every wireless CarPlay session the renderer runs in the background, not only while a route runs. Its route and log files sit in /tmp, which is cleared at power-off.",
+  "On the stick: a carplay-6wa folder with install.sh, uninstall.sh, the three files in bin/, README.md, LICENSE and NOTICE."
+ ],
+ "risks": [
+  "The project's own words: STATUS: EXPERIMENTAL. If you cannot reach the head unit any more, only BMW can reflash it.",
+  "Nothing checks the firmware or the cluster before the install writes. The renderer looks only when it starts: on other head unit software, or on a cluster that is not a 6WA, it draws nothing and says why in /tmp/carplay6wa.render.log.",
+  "The CarPlay program is replaced by a shell script. It falls back to the stock program only when the hook fails to load. If mm-ipod.real goes missing, CarPlay cannot start.",
+  "If the installer stops after it set the CarPlay program aside, neither its own uninstaller nor a second install can get past that. The toolbox then puts the stock program back with the project's own uninstall lines, and Install can be pressed again.",
+  "Copies of the files the install replaces are saved on this computer, but the toolbox has no button that puts one back: that is a job by hand over SSH.",
+  "A known fault: its hook is an early one of CarPlay Advanced. A long street name makes it write past its own memory, which can crash CarPlay. CarPlay Advanced fixed that in its version 1.5.0; this project has not taken the fix yet.",
+  "An arrow can stay on the cluster: the renderer can print CLEAR NOT CONFIRMED: run the rollback ladder, and the project never describes that ladder.",
+  "The stock program keeps mode 755 after Remove. Its mode before the install is not recorded.",
+  "If the SSH link drops while install.sh runs, /fs/sda0 can stay writable and the swap half done until Remove is run or the head unit restarts.",
+  "The installer and the uninstaller run from the USB stick. The toolbox compares every file on the stick in the car with what it wrote before either one runs, and refuses two such sticks."
+ ],
+ "after": "After Install or Remove, power-cycle the head unit: hold the volume knob down for about 30 seconds. Then start a route in Apple Maps or Google Maps: the next turn, street and distance show on the 6WA cluster, with lane arrows where the map knows the lanes.",
+ "check": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "ftojke--BMW-iDrive6-CarPlay-HUD/install.md:34"
+  },
+  {
+   "do": "run",
+   "title": "Show this head unit's firmware",
+   "command": "cat /opt/sys/etc/nbt_version.txt",
+   "okCodes": [
+    0,
+    1,
+    2
+   ],
+   "writes": false,
+   "from": "toolbox src/main/id6.js:33"
+  },
+  {
+   "do": "run",
+   "title": "See that the CarPlay program is where the installer looks for it",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod && echo found || echo not-there",
+   "expect": "^found",
+   "onFail": "There is no CarPlay program at /fs/sda0/opt/conn/bin/carplay/mm-ipod, so this is not an NBT Evo with CarPlay. Nothing is installed.",
+   "writes": false,
+   "from": "install.sh:18"
+  },
+  {
+   "do": "run",
+   "title": "See that these arrows are not installed already",
+   "command": "grep -e carplay-6wa /fs/sda0/opt/conn/bin/carplay/mm-ipod >/dev/null 2>&1 && echo found || echo not-there",
+   "refuseIf": "^found",
+   "onRefuse": "These arrows are already on this head unit. Press Remove first if you want to install them again.",
+   "writes": false,
+   "from": "install.sh:24"
+  },
+  {
+   "do": "run",
+   "title": "Look for a CarPlay program another add-on set aside",
+   "command": "test -e /fs/sda0/opt/conn/bin/carplay/mm-ipod.real && echo found || echo not-there",
+   "refuseIf": "^found",
+   "onRefuse": "A file named mm-ipod.real is already there, so another add-on changed the CarPlay program, and the installer would write over it. Remove that add-on first.",
+   "writes": false,
+   "from": "install.sh:37"
+  },
+  {
+   "do": "run",
+   "title": "Look for the CarPlay arrows on HUD and cluster of another project",
+   "command": "test -e /fs/sda0/opt/aa-cp && echo found || echo not-there",
+   "refuseIf": "^found",
+   "onRefuse": "The CarPlay arrows on HUD and cluster are installed. Remove them first: only one CarPlay add-on may be on.",
+   "writes": false,
+   "from": "ftojke--BMW-iDrive6-CarPlay-HUD/install.md:45"
+  },
+  {
+   "do": "run",
+   "title": "Look for CarPlay Advanced's plugin folder",
+   "command": "test -e /var/opt/hmi/data/rw/Plugins/CarPlayMenu && echo found || echo not-there",
+   "refuseIf": "^found",
+   "onRefuse": "CarPlay Advanced is installed. Remove it on the CarPlay page first: only one CarPlay add-on may be on.",
+   "writes": false,
+   "from": "st1ng--nbtevo-carplay-advanced/carplay-advanced.sh:40"
+  },
+  {
+   "do": "run",
+   "title": "Look for CarPlay Advanced's settings folder",
+   "command": "test -e /var/opt/hmi/data/rw/carplaymenu && echo found || echo not-there",
+   "refuseIf": "^found",
+   "onRefuse": "CarPlay Advanced is installed, or its settings folder is still there, and the hook reads switch files from it. Remove it on the CarPlay page first: only one CarPlay add-on may be on.",
+   "writes": false,
+   "from": "st1ng--nbtevo-carplay-advanced/carplay-advanced.sh:42"
+  },
+  {
+   "do": "run",
+   "title": "See that the CarPlay program is not already a script",
+   "command": "grep -e '^#!' /fs/sda0/opt/conn/bin/carplay/mm-ipod >/dev/null 2>&1 && echo script || echo program",
+   "refuseIf": "^script",
+   "onRefuse": "The CarPlay program is already replaced by a script, so another add-on wraps it. Remove that add-on first.",
+   "writes": false,
+   "from": "install.sh:27-28"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the files this toolbox wrote",
+   "at": "/mnt/umass*",
+   "from": "README.md:39"
+  }
+ ],
+ "stick": [
+  {
+   "do": "stick",
+   "title": "Write the installer to the stick",
+   "file": "install",
+   "to": "carplay-6wa/install.sh",
+   "from": "README.md:38"
+  },
+  {
+   "do": "stick",
+   "title": "Write the uninstaller to the stick",
+   "file": "uninstall",
+   "to": "carplay-6wa/uninstall.sh",
+   "from": "README.md:47"
+  },
+  {
+   "do": "stick",
+   "title": "Write the list of file sizes the installer checks",
+   "file": "sizes",
+   "to": "carplay-6wa/bin/SIZES",
+   "from": "install.sh:14"
+  },
+  {
+   "do": "stick",
+   "title": "Write the route guidance hook",
+   "file": "hook",
+   "to": "carplay-6wa/bin/librghook.so",
+   "from": "install.sh:19-21"
+  },
+  {
+   "do": "stick",
+   "title": "Write the cluster renderer",
+   "file": "renderer",
+   "to": "carplay-6wa/bin/hud6wa_probe",
+   "from": "install.sh:19-21"
+  },
+  {
+   "do": "stick",
+   "title": "Write the wrapper script",
+   "file": "wrapper",
+   "to": "carplay-6wa/bin/mm-ipod-wrapper.sh",
+   "from": "install.sh:19-21"
+  },
+  {
+   "do": "stick",
+   "title": "Write the project's README",
+   "file": "readme",
+   "to": "carplay-6wa/README.md",
+   "from": "README.md:38"
+  },
+  {
+   "do": "stick",
+   "title": "Write the licence",
+   "file": "licence",
+   "to": "carplay-6wa/LICENSE",
+   "from": "LICENSE:19"
+  },
+  {
+   "do": "stick",
+   "title": "Write the notice the licence asks to keep with every copy",
+   "file": "notice",
+   "to": "carplay-6wa/NOTICE",
+   "from": "NOTICE:2"
+  },
+  {
+   "do": "hand",
+   "title": "Plug the stick into the car",
+   "text": "Eject the stick safely, then plug it into the car's USB port. Keep it afterwards: Remove runs uninstall.sh from this stick."
+  }
+ ],
+ "install": [
+  {
+   "do": "save",
+   "title": "Copy the stock CarPlay program to this computer",
+   "path": "/fs/sda0/opt/conn/bin/carplay/mm-ipod",
+   "from": "install.sh:37-38"
+  },
+  {
+   "do": "run",
+   "title": "Run the project's installer from the stick",
+   "command": "sh /mnt/umass*/carplay-6wa/install.sh",
+   "expect": "^== installed\\.",
+   "refuseIf": "^!! nothing was changed",
+   "onRefuse": "The installer refused and changed nothing. Its reason is the line starting with !! in the log.",
+   "onFail": "The installer did not finish: its reason is the line starting with !! in the log. If the CarPlay program went missing, the toolbox puts the stock one back now, and you can press Install again. If the program is still there, press Remove, then Install again.",
+   "timeoutMs": 300000,
+   "writes": true,
+   "from": "README.md:41"
+  },
+  {
+   "do": "run",
+   "title": "After a failure: put the stock CarPlay program back if it is missing",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod || { mount -uw /fs/sda0 && mv -f /fs/sda0/opt/conn/bin/carplay/mm-ipod.real /fs/sda0/opt/conn/bin/carplay/mm-ipod && chmod 755 /fs/sda0/opt/conn/bin/carplay/mm-ipod; }",
+   "writes": true,
+   "from": "uninstall.sh:14-15",
+   "rescue": true
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "from": "install.sh:44",
+   "rescue": true
+  },
+  {
+   "do": "run",
+   "title": "After a failure: see that the CarPlay program is in its place",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "The CarPlay program is not in its place, so CarPlay cannot start. Do not restart the head unit. A copy of it is saved on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "writes": false,
+   "from": "install.sh:18",
+   "rescue": true
+  }
+ ],
+ "verify": [
+  {
+   "do": "run",
+   "title": "Show how the system partition is mounted now",
+   "command": "mount | grep sda0",
+   "writes": false,
+   "from": "install.sh:44"
+  },
+  {
+   "do": "hash",
+   "title": "See that the CarPlay program is now the project's wrapper",
+   "path": "/fs/sda0/opt/conn/bin/carplay/mm-ipod",
+   "is": [
+    "1a7795c1ac8389d04bf0fd1c41bc8fee71b34f63b6202faabf37c1b259c90a7e"
+   ],
+   "onFail": "The CarPlay program is not the project's wrapper after the install. Press Remove, then read the log.",
+   "from": "install.sh:38"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the hook on the head unit with the project's",
+   "path": "/fs/sda0/opt/carplay-6wa/librghook.so",
+   "is": [
+    "5cce82d531dd60d590f148a437189aeec7f244225b4b52369fd7c1469c76fcba"
+   ],
+   "from": "install.sh:35"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the renderer on the head unit with the project's",
+   "path": "/fs/sda0/opt/carplay-6wa/hud6wa_probe",
+   "is": [
+    "d4ad465cc4f4720b9caf2e193db585a4c374a8923b70ac60dae5407ba89a38f7"
+   ],
+   "from": "install.sh:35"
+  },
+  {
+   "do": "run",
+   "title": "See that the stock CarPlay program is kept as mm-ipod.real",
+   "command": "ls -l /fs/sda0/opt/conn/bin/carplay/mm-ipod.real",
+   "expect": "mm-ipod\\.real",
+   "onFail": "The stock CarPlay program is not kept as mm-ipod.real. Do not restart the head unit yet. A copy of it is saved on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "writes": false,
+   "from": "install.sh:37"
+  }
+ ],
+ "remove": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap). On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "ftojke--BMW-iDrive6-CarPlay-HUD/install.md:34"
+  },
+  {
+   "do": "onStick",
+   "title": "Compare the stick in the car with the files this toolbox wrote",
+   "at": "/mnt/umass*",
+   "from": "README.md:47"
+  },
+  {
+   "do": "save",
+   "title": "Copy the stock CarPlay program, kept as mm-ipod.real, to this computer",
+   "path": "/fs/sda0/opt/conn/bin/carplay/mm-ipod.real",
+   "from": "uninstall.sh:15"
+  },
+  {
+   "do": "run",
+   "title": "Run the project's uninstaller from the stick",
+   "command": "sh /mnt/umass*/carplay-6wa/uninstall.sh",
+   "expect": "^== removed\\.",
+   "onFail": "The uninstaller stopped: its reason is the line starting with !! in the log. If it says restore failed, do not restart the head unit. A copy of the stock program is saved on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "timeoutMs": 300000,
+   "writes": true,
+   "from": "README.md:47"
+  },
+  {
+   "do": "run",
+   "title": "Make the system partition read-only again",
+   "command": "mount -ur /fs/sda0",
+   "writes": true,
+   "from": "uninstall.sh:17",
+   "rescue": true
+  },
+  {
+   "do": "run",
+   "title": "See that the CarPlay program is in its place",
+   "command": "test -f /fs/sda0/opt/conn/bin/carplay/mm-ipod && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "The CarPlay program is missing after the removal, so CarPlay cannot start. Do not restart the head unit. A copy of the stock program is saved on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "writes": false,
+   "from": "uninstall.sh:15"
+  },
+  {
+   "do": "run",
+   "title": "See that the CarPlay program is a program again, not a script",
+   "command": "grep -e '^#!' /fs/sda0/opt/conn/bin/carplay/mm-ipod >/dev/null 2>&1 && echo script || echo program",
+   "expect": "^program",
+   "onFail": "The CarPlay program is still a script after the removal. Do not restart the head unit yet. A copy of the stock program is saved on this computer; putting it back is a job by hand over SSH, the toolbox has no button for it.",
+   "writes": false,
+   "from": "install.sh:27"
+  }
+ ]
+}
