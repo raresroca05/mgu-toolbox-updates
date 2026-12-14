@@ -1,0 +1,378 @@
+{
+ "schema": 1,
+ "byHand": true,
+ "key": "jdog-35/nbtevo-hud-shiftlight/hud-shift-light",
+ "unit": "nbt",
+ "title": "HUD Shift Light",
+ "source": {
+  "repo": "jdog-35/nbtevo-hud-shiftlight",
+  "commit": "068edcf3fc2357d346b34e25717c5bdb746eb47c"
+ },
+ "licence": {
+  "id": "MIT AND PolyForm-Noncommercial-1.0.0",
+  "paidInstalls": false
+ },
+ "worksOn": "NBT Evo ID6 with firmware NBTevo_Y22292I (HMI ID5_2211-490-2222A Build 13, 1280 x 480): tried on one car, a 2019 BMW F32 430i xDrive with the 6WA cluster and the factory head-up display (option 610). Other cars and firmware are not tested.",
+ "inputs": [
+  {
+   "id": "plugin",
+   "ask": "files",
+   "label": "The out/plugin folder of your build",
+   "hint": "The folder ./build.sh makes inside out: it holds libShiftLight.so, ShiftLight.manifest and ShiftLight.xml.",
+   "files": [
+    {
+     "id": "plugin-so",
+     "name": "libShiftLight.so",
+     "maxBytes": 1048576,
+     "kind": "elf"
+    },
+    {
+     "id": "manifest",
+     "name": "ShiftLight.manifest",
+     "maxBytes": 4096
+    },
+    {
+     "id": "menu-xml",
+     "name": "ShiftLight.xml",
+     "maxBytes": 16384
+    }
+   ]
+  },
+  {
+   "id": "worker",
+   "ask": "files",
+   "label": "The out folder of your build (not out/plugin)",
+   "hint": "The out folder itself: it holds libshiftlight.so, the shift light worker. Its name differs from the plugin's only in capitals.",
+   "files": [
+    {
+     "id": "worker-so",
+     "name": "libshiftlight.so",
+     "maxBytes": 1048576,
+     "kind": "elf"
+    }
+   ]
+  },
+  {
+   "id": "stamp",
+   "ask": "type",
+   "label": "The date and time for the name of the backup folder",
+   "rule": "^20[0-9]{2}(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])-([01][0-9]|2[0-3])[0-5][0-9][0-5][0-9]$",
+   "hint": "year, month, day, a dash, then hour, minute, second, all as digits, like 20261124-153000. It starts as this computer's date and time",
+   "fill": "stamp"
+  }
+ ],
+ "needs": [
+  "The car has the factory head-up display: the shift light draws on it. The test car had the 6WA cluster with the factory HUD (option 610).",
+  "Temporary SSH is on, and the login is on the HMI address (the hu-omap board), where iDrive and this app run.",
+  "The four files made by the project's ./build.sh at commit 068edcf, on a Mac or Linux computer with clang, ld.lld and Python 3 (no QNX SDK). The project gives no ready-made files.",
+  "Both output folders of that build: out/plugin (libShiftLight.so, ShiftLight.manifest, ShiftLight.xml) and out (libshiftlight.so, which goes to the head unit as shiftlight-worker.so).",
+  "The build computer can reach this car over SSH as the host hu, set up as the project's README says, to run the project's read-only check, tools/plugin.sh check. The toolbox cannot do that check itself.",
+  "The car is parked with the ignition on. The project's words: 'Parked, ignition on, SSH connected'."
+ ],
+ "tick": [
+  "The car is parked with the ignition on, and you stay with it until iDrive has restarted",
+  "You can turn the temporary SSH on again after the restart, the same way as before"
+ ],
+ "changes": [
+  "Nothing is remounted and no head unit file is replaced: the project writes only under /var/opt, which is writable as it is.",
+  "/var/opt/shiftlight-dev/stage-ShiftLight is deleted if it is there (rm -rf) and made again, empty. The four files are sent there first. /var/opt/shiftlight-dev stays behind, empty unless the project's own test tools used it.",
+  "/var/opt/hmi/data/ID5/Plugins/ShiftLight/ is added (the staging folder is moved there) with libShiftLight.so and shiftlight-worker.so (mode 755), and ShiftLight.manifest and ShiftLight.xml (mode 644).",
+  "iDrive (HmiMain3D) loads the plugin at every start (autoStart in its manifest), on connector id 230, and shows Shift Light under My Vehicle.",
+  "At run time the plugin keeps its switches and counters in its folder: on, sport-only, manual-only, shift-rpm, car-map, boot_pending, boot_strikes, starts, events.log, events.old.log, and disabled after 3 short starts. Its logs, the worker's pid and the car data go to /dev/shmem, which a restart clears.",
+  "When Shift light is ticked, the plugin starts the worker: /bin/cat with shiftlight-worker.so preloaded, a process of its own that reads engine speed from the car's MOST broadcast and draws on the HUD.",
+  "The project's words on the worker: 'the only requests it can send are OBD 01 0C to the DME (fallback) and one property Get of 05.00 C31.'",
+  "Remove stops the worker and moves the folder to /var/opt/hmi/data/ID5/PluginBackups/ShiftLight-<date and time>. Nothing is deleted."
+ ],
+ "risks": [
+  "The project's words: 'This puts native code into your head unit's iDrive process. It was tested on one car. It never writes to the car's control units, but a bug can still make iDrive crash or misbehave.'",
+  "The project's words: 'Other cars and firmware may differ in the HUD palette, the picture layout, the iDrive framework, the car-data values and where the limiter sits.'",
+  "The toolbox cannot read the function names inside the program files: the project's check does that with nm on the build computer. The check part asks you to run tools/plugin.sh check there and say what it printed. Answer No if you could not run it.",
+  "The two program files are your own build, so the toolbox cannot compare them with a known version. It shows their size and sha256 and refuses a file that is not an ARM program. ShiftLight.manifest and ShiftLight.xml are compared with commit 068edcf before anything goes into Plugins.",
+  "The project's words: 'A boot guard disables the plugin after three iDrive starts in a row that end within 20 s.' It writes /var/opt/hmi/data/ID5/Plugins/ShiftLight/disabled; the menu comes back once that file is deleted and iDrive restarts, a job by hand over SSH.",
+  "The install deletes /var/opt/shiftlight-dev/stage-ShiftLight first (rm -rf), with anything left in it.",
+  "If a step stops before the move, nothing is in Plugins: the files stay in /var/opt/shiftlight-dev/stage-ShiftLight, as the project leaves them too. Starting the install again empties that folder first.",
+  "The restart turns the temporary SSH off. The checks after it need SSH on again.",
+  "Remove names the backup folder after a date and time. The project makes it on the laptop (date +%Y%m%d-%H%M%S); the toolbox fills in this computer's date and time and you can change it. The project also waits 4 seconds after stopping the worker: that is a step where you wait before pressing Done.",
+  "Remove keeps the folder on the head unit, in /var/opt/hmi/data/ID5/PluginBackups. The project's words for undoing it: 'move the folder back to /var/opt/hmi/data/ID5/Plugins/ShiftLight and restart iDrive'. That is a job by hand over SSH; the toolbox has no button for it.",
+  "Installing over a copy that is already there is refused, as the project's script does: remove it first. Updates (tools/plugin.sh update-plugin and update-worker) are not in this sheet.",
+  "The optional drive-mode setting for 'Only in SPORT and SPORT+' needs the project's tools/plugin.sh status and map, run from the build computer. It is not in this sheet.",
+  "Remove's stop command ends, as root, the process whose number is in /dev/shmem/shiftlight.pid. It is the project's own line and checks nothing. The step before it refuses anything but one plain number above 1, but the file can change between the two steps, and a number left by a crashed worker may belong to another process.",
+  "The menu plugin keeps running inside iDrive until the restart, and starts the worker again right after Remove stops it. That worker stops by itself about a second after the folder is moved, because its file 'on' is gone then.",
+  "The menu plugin, built from src/slplugin.cpp, is under a licence that allows non-commercial use only: charging for this install is not allowed. The rest of the project is MIT."
+ ],
+ "after": "On the next drive the bars show on the HUD as the revs climb toward the shift point; to turn it off without removing it, untick Shift light in My Vehicle, Shift Light.",
+ "check": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap), where the project's programs run. On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "src/shiftlight.c:3"
+  },
+  {
+   "do": "run",
+   "title": "Look for the Plugins folder the install moves its folder into",
+   "command": "test -d /var/opt/hmi/data/ID5/Plugins && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "There is no /var/opt/hmi/data/ID5/Plugins on this head unit. The project's install moves its folder into it and does not make it, so nothing is installed.",
+   "writes": false,
+   "from": "tools/plugin.sh:75"
+  },
+  {
+   "do": "run",
+   "title": "See that Shift Light is not installed already",
+   "command": "test -e /var/opt/hmi/data/ID5/Plugins/ShiftLight && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "/var/opt/hmi/data/ID5/Plugins/ShiftLight is already there. The project says: uninstall first. Use Remove, restart iDrive, then install again.",
+   "writes": false,
+   "from": "tools/plugin.sh:70"
+  },
+  {
+   "do": "run",
+   "title": "See the two iDrive framework files the plugin is built against, with their sizes",
+   "command": "test -f /opt/hmi/ID5/lib/libAppFramework.A.so && test -f /opt/hmi/ID5/lib/libCoreFramework.A.so && wc -c /opt/hmi/ID5/lib/libAppFramework.A.so /opt/hmi/ID5/lib/libCoreFramework.A.so",
+   "onFail": "libAppFramework.A.so and libCoreFramework.A.so are not both in /opt/hmi/ID5/lib, so this is not the iDrive software the plugin was made for. Nothing is installed.",
+   "writes": false,
+   "from": "tools/plugin.sh:53"
+  },
+  {
+   "do": "run",
+   "title": "List the plugins in both Plugins folders, and stop if connector id 230 is taken",
+   "command": "ls /var/opt/hmi/data/ID5/Plugins /opt/hmi/ID5/data/ro/Plugins; grep '<id>' /var/opt/hmi/data/ID5/Plugins/*/*.manifest /opt/hmi/ID5/data/ro/Plugins/*/*.manifest",
+   "okCodes": [
+    0,
+    1,
+    2
+   ],
+   "refuseIf": "<id>230</id>",
+   "onRefuse": "Another plugin on this head unit already uses connector id 230. The project says id 230 must be free, so nothing is installed.",
+   "writes": false,
+   "from": "tools/plugin.sh:65"
+  },
+  {
+   "do": "run",
+   "title": "Show the free space under /var/opt, where the files go",
+   "command": "df -k /var/opt",
+   "writes": false,
+   "from": "tools/plugin.sh:66"
+  },
+  {
+   "do": "ask",
+   "title": "Run the project's own check on the computer that built the files",
+   "text": "Run tools/plugin.sh check on the computer that built the files, connected to this car. Does every name it lists say found (only the post, cdsAdd... and _ZTVN3bmw8RunnableE lines may say MISSING), and does the _ZTVN3bmw9PluginAppE line say size 0xac?",
+   "no": "The project says the car's iDrive frameworks must have the functions the plugin uses. Do not install Shift Light on this car.",
+   "from": "tools/plugin.sh:55-63"
+  }
+ ],
+ "install": [
+  {
+   "do": "run",
+   "title": "Make an empty staging folder, /var/opt/shiftlight-dev/stage-ShiftLight",
+   "command": "rm -rf /var/opt/shiftlight-dev/stage-ShiftLight && mkdir -p /var/opt/shiftlight-dev/stage-ShiftLight",
+   "writes": true,
+   "from": "tools/plugin.sh:71"
+  },
+  {
+   "do": "put",
+   "title": "Send the menu plugin libShiftLight.so to the staging folder",
+   "file": "plugin-so",
+   "to": "/var/opt/shiftlight-dev/stage-ShiftLight/libShiftLight.so",
+   "mode": "0755",
+   "from": "tools/plugin.sh:72-73"
+  },
+  {
+   "do": "put",
+   "title": "Send ShiftLight.manifest to the staging folder",
+   "file": "manifest",
+   "to": "/var/opt/shiftlight-dev/stage-ShiftLight/ShiftLight.manifest",
+   "mode": "0644",
+   "from": "tools/plugin.sh:72"
+  },
+  {
+   "do": "put",
+   "title": "Send the menu ShiftLight.xml to the staging folder",
+   "file": "menu-xml",
+   "to": "/var/opt/shiftlight-dev/stage-ShiftLight/ShiftLight.xml",
+   "mode": "0644",
+   "from": "tools/plugin.sh:72"
+  },
+  {
+   "do": "put",
+   "title": "Send the worker libshiftlight.so to the staging folder as shiftlight-worker.so",
+   "file": "worker-so",
+   "to": "/var/opt/shiftlight-dev/stage-ShiftLight/shiftlight-worker.so",
+   "mode": "0755",
+   "from": "tools/plugin.sh:72-73"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the staged ShiftLight.manifest with the one of commit 068edcf",
+   "path": "/var/opt/shiftlight-dev/stage-ShiftLight/ShiftLight.manifest",
+   "is": [
+    "338b46e38ebe8de0744d0fdb1c868b9df433c74cb8ac19e7d76fc5fb9bd9c733"
+   ],
+   "onFail": "Your ShiftLight.manifest is not the one of commit 068edcf, so the build is from another version. Build at 068edcf. Nothing is in Plugins; the files wait in /var/opt/shiftlight-dev/stage-ShiftLight.",
+   "from": "build.sh:77"
+  },
+  {
+   "do": "hash",
+   "title": "Compare the staged ShiftLight.xml with the one of commit 068edcf",
+   "path": "/var/opt/shiftlight-dev/stage-ShiftLight/ShiftLight.xml",
+   "is": [
+    "7331e5e2299fb6d2c30e4f7fd16060f1914cd715342defdc7beeeb3e45904c8f"
+   ],
+   "onFail": "Your ShiftLight.xml is not the one of commit 068edcf, so the build is from another version. Build at 068edcf. Nothing is in Plugins; the files wait in /var/opt/shiftlight-dev/stage-ShiftLight.",
+   "from": "build.sh:77"
+  },
+  {
+   "do": "run",
+   "title": "See that the file sent as the worker is not the menu plugin",
+   "command": "grep _ZN3bmw /var/opt/shiftlight-dev/stage-ShiftLight/shiftlight-worker.so >/dev/null && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "The file sent as shiftlight-worker.so names iDrive framework functions, so it is the menu plugin, not the worker. Press Start over and choose the out folder itself for the worker. Nothing is in Plugins.",
+   "writes": false,
+   "from": "build.sh:80"
+  },
+  {
+   "do": "run",
+   "title": "Move the staging folder into Plugins as ShiftLight",
+   "command": "mv /var/opt/shiftlight-dev/stage-ShiftLight /var/opt/hmi/data/ID5/Plugins/ShiftLight",
+   "writes": true,
+   "from": "tools/plugin.sh:75"
+  },
+  {
+   "do": "run",
+   "title": "See the four files in /var/opt/hmi/data/ID5/Plugins/ShiftLight",
+   "command": "test -f /var/opt/hmi/data/ID5/Plugins/ShiftLight/libShiftLight.so && test -f /var/opt/hmi/data/ID5/Plugins/ShiftLight/ShiftLight.manifest && test -f /var/opt/hmi/data/ID5/Plugins/ShiftLight/ShiftLight.xml && test -f /var/opt/hmi/data/ID5/Plugins/ShiftLight/shiftlight-worker.so && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "Not all four files are in /var/opt/hmi/data/ID5/Plugins/ShiftLight. Do not restart iDrive: use Remove to move the folder aside.",
+   "writes": false,
+   "from": "tools/plugin.sh:76"
+  },
+  {
+   "do": "run",
+   "title": "List the installed folder with modes and sizes",
+   "command": "ls -l /var/opt/hmi/data/ID5/Plugins/ShiftLight",
+   "writes": false,
+   "from": "tools/plugin.sh:77"
+  },
+  {
+   "do": "hand",
+   "title": "Restart iDrive, then turn SSH on again",
+   "text": "Parked, restart iDrive: hold the volume knob until the screen goes dark, then wait until iDrive is back. The restart turns the temporary SSH off: turn it on again the same way as before the install, then press Done. The checks after this need SSH.",
+   "from": "README.md:104"
+  }
+ ],
+ "verify": [
+  {
+   "do": "run",
+   "title": "Read the plugin log: iDrive loaded Shift Light",
+   "command": "cat /dev/shmem/shiftlight-plugin.log",
+   "expect": "create ok",
+   "onFail": "The plugin log has no 'create ok' line, so iDrive did not load Shift Light at this start. Read the log above and do not go on.",
+   "writes": false,
+   "from": "src/slplugin.cpp:649"
+  },
+  {
+   "do": "ask",
+   "title": "See the Shift Light menu under My Vehicle",
+   "text": "On the iDrive screen, is there a Shift Light entry under My Vehicle?",
+   "no": "iDrive does not show the Shift Light menu. Do not go on. To take the app out again, use Remove and restart iDrive.",
+   "from": "README.md:105"
+  },
+  {
+   "do": "hand",
+   "title": "Tick Shift light and pick a shift point",
+   "text": "In My Vehicle, open Shift Light, tick Shift light and pick your shift point (5,000 to 6,500 rpm, in steps of 250). Then press Done.",
+   "from": "README.md:105"
+  },
+  {
+   "do": "run",
+   "title": "See that Shift light is ticked",
+   "command": "cat /var/opt/hmi/data/ID5/Plugins/ShiftLight/on",
+   "expect": "^1$",
+   "onFail": "The file 'on' is not there, so Shift light is not ticked. Tick it in My Vehicle, Shift Light, then run this step again.",
+   "writes": false,
+   "from": "src/slplugin.cpp:188-194"
+  },
+  {
+   "do": "run",
+   "title": "Read the plugin log: the shift light worker started",
+   "command": "cat /dev/shmem/shiftlight-plugin.log",
+   "expect": "worker started",
+   "onFail": "The plugin log has no 'worker started' line, so the shift light itself is not running. Read the log above. To turn the app off, untick Shift light.",
+   "writes": false,
+   "from": "src/slplugin.cpp:317"
+  }
+ ],
+ "remove": [
+  {
+   "do": "run",
+   "title": "See that this login is on the main board",
+   "command": "uname -n",
+   "expect": "omap",
+   "onFail": "This login is not on the head unit's main board (hu-omap), where the project's programs run. On the Connect page use the HMI address, then try again.",
+   "writes": false,
+   "from": "src/shiftlight.c:3"
+  },
+  {
+   "do": "run",
+   "title": "See that Shift Light is installed",
+   "command": "test -d /var/opt/hmi/data/ID5/Plugins/ShiftLight && echo found || echo not-there",
+   "expect": "^found$",
+   "onFail": "/var/opt/hmi/data/ID5/Plugins/ShiftLight is not there, so there is nothing to remove.",
+   "writes": false,
+   "from": "tools/plugin.sh:127"
+  },
+  {
+   "do": "run",
+   "title": "See that no backup folder has this date and time yet",
+   "command": "test -e /var/opt/hmi/data/ID5/PluginBackups/ShiftLight-@stamp@ && echo found || echo not-there",
+   "refuseIf": "^found$",
+   "onRefuse": "A backup folder with this date and time is already there. Press Start over, then change the date and time under Your answers.",
+   "writes": false,
+   "from": "tools/plugin.sh:126-127"
+  },
+  {
+   "do": "run",
+   "title": "Read the worker's process number: the toolbox's own look",
+   "command": "cat /dev/shmem/shiftlight.pid 2>/dev/null",
+   "okCodes": [
+    0,
+    1
+   ],
+   "refuseIf": "[^0-9\\s]|(^|\\s)0|^\\s*1\\s*$|[0-9]\\s+[0-9]",
+   "onRefuse": "/dev/shmem/shiftlight.pid does not hold one plain process number, so the project's stop command in the next step could hit another process, or every process. Restart iDrive, which clears that file, turn temporary SSH on again, then run this step again.",
+   "writes": false,
+   "from": "tools/plugin.sh:124"
+  },
+  {
+   "do": "run",
+   "title": "Stop the shift light worker (it clears the HUD)",
+   "command": "p=$(cat /dev/shmem/shiftlight.pid 2>/dev/null); [ -n \"$p\" ] && kill -TERM $p 2>/dev/null && echo 'worker stopped' || true",
+   "writes": true,
+   "from": "tools/plugin.sh:124"
+  },
+  {
+   "do": "hand",
+   "title": "Wait 4 seconds",
+   "text": "The project's script waits 4 seconds here before it moves the folder. Wait at least 4 seconds, then press Done.",
+   "from": "tools/plugin.sh:125"
+  },
+  {
+   "do": "run",
+   "title": "Move the folder to PluginBackups/ShiftLight-<date and time>",
+   "command": "mkdir -p /var/opt/hmi/data/ID5/PluginBackups && mv /var/opt/hmi/data/ID5/Plugins/ShiftLight /var/opt/hmi/data/ID5/PluginBackups/ShiftLight-@stamp@ &&      echo moved to /var/opt/hmi/data/ID5/PluginBackups/ShiftLight-@stamp@",
+   "writes": true,
+   "from": "tools/plugin.sh:126-128"
+  },
+  {
+   "do": "hand",
+   "title": "Restart iDrive to drop the menu",
+   "text": "Parked, restart iDrive: hold the volume knob until the screen goes dark. That drops the Shift Light menu. Then press Done.",
+   "from": "tools/plugin.sh:129"
+  }
+ ]
+}
